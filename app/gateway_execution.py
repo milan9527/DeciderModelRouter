@@ -85,11 +85,15 @@ async def execute(request, row, task, workflow, ranking_version, runtime):
                     attempted = {r["model"]["invoke_id"] for r in rows[:index + 1]}
                     remaining = [r for r in runtime.selection["candidates"]
                                  if r["model"]["invoke_id"] not in attempted and not r.get("adapter")]
-                    recoverable = (runtime.options.fallback and code in RETRYABLE
+                    transport_retry = details.get("transport_retryable", False)
+                    recoverable = (runtime.options.fallback and (code in RETRYABLE or transport_retry)
                                    and not runtime.partial_output and not candidate.get("adapter")
                                    and number < MAX_ATTEMPTS)
                     retry = recoverable and endpoint_attempt < MAX_ENDPOINT_ATTEMPTS
-                    fallback = bool(recoverable and not retry and index + 1 < MAX_ENDPOINTS
+                    # TLS is shared transport, not evidence against a model.
+                    # Retry a proven pre-submission interruption on the same model;
+                    # do not reroute or cool down a model for a TLS failure.
+                    fallback = bool(recoverable and not transport_retry and not retry and index + 1 < MAX_ENDPOINTS
                                     and (remaining if gpu else index + 1 < len(rows)))
                     delay = retry_delay(number, details) if retry or fallback else 0
                     time_left = TOTAL_TIMEOUT_SECONDS - (time.perf_counter() - started)

@@ -7,6 +7,8 @@ import re
 import boto3
 from botocore.config import Config
 
+from app.bedrock_transport import observe_connections
+
 MODELS = {
     "us.openai.gpt-6.1-sol": {
         "name": "GPT-6.1 Sol",
@@ -22,11 +24,11 @@ AGENT_READ_TIMEOUT_SECONDS = 240
 def create_client(*, read_timeout=40):
     if os.getenv("BEDROCK_ENABLED", "false").lower() != "true":
         return None
-    return boto3.client(
+    return observe_connections(boto3.client(
         "bedrock-runtime",
         region_name=os.getenv("AWS_REGION", "us-east-1"),
         config=Config(connect_timeout=3, read_timeout=read_timeout, retries={"max_attempts": 0}),
-    )
+    ))
 
 
 def decide(client, model_id, payload, *, purpose="payment workflow"):

@@ -1,0 +1,52 @@
+{
+  "source_revision": 35,
+  "same_production_image_and_network": true,
+  "task_status": "STOPPED",
+  "exit_codes": [
+    0
+  ],
+  "runtime": {
+    "python_ssl": "OpenSSL 3.0.22 25 Aug 2026",
+    "botocore": "1.43.109",
+    "urllib3": "2.8.0",
+    "proxy_environment_names": []
+  },
+  "tls_addresses": 8,
+  "tls_handshakes": 16,
+  "verified_handshakes": 16,
+  "protocols": [
+    "TLSv1.3"
+  ],
+  "direct_calls": [
+    {
+      "call": 1,
+      "model": "us.openai.gpt-6.1-sol",
+      "status": "completed",
+      "events": 5,
+      "elapsed_ms": 1085.375
+    },
+    {
+      "call": 2,
+      "model": "amazon.nova-micro-v1:0",
+      "status": "completed",
+      "events": 6,
+      "elapsed_ms": 265.795
+    },
+    {
+      "call": 3,
+      "model": "us.openai.gpt-6.1-sol",
+      "status": "completed",
+      "events": 5,
+      "elapsed_ms": 702.735
+    },
+    {
+      "call": 4,
+      "model": "amazon.nova-micro-v1:0",
+      "status": "completed",
+      "events": 6,
+      "elapsed_ms": 256.341
+    }
+  ],
+  "idle_interval_seconds": 60,
+  "original_ssl_failure_reproduced": false
+}

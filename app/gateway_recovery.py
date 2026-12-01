@@ -5,7 +5,9 @@ import random
 import time
 from email.utils import parsedate_to_datetime
 
-from botocore.exceptions import ClientError
+from botocore.exceptions import BotoCoreError, ClientError
+
+from app.bedrock_transport import tls_details
 
 RETRYABLE = {
     "ThrottlingException", "ServiceUnavailableException", "ModelNotReadyException",
@@ -37,10 +39,13 @@ def error_details(exc):
         if retry_after is not None:
             retry_after = max(0, retry_after) if math.isfinite(retry_after * 1000) else None
     return {
-        "error_code": response.get("Error", {}).get("Code") or str(exc.status_code),
+        "error_code": response.get("Error", {}).get("Code") or (
+            type(cause).__name__ if isinstance(cause, BotoCoreError) else str(exc.status_code)
+        ),
         "aws_request_id": metadata.get("RequestId"),
         "upstream_status_code": metadata.get("HTTPStatusCode"),
         "retry_after_ms": round(retry_after * 1000, 3) if retry_after is not None else None,
+        **tls_details(cause),
     }
 
 

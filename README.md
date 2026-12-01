@@ -8,7 +8,7 @@
 
 通过正式CloudFront入口测试 **ECS revision34、真实AgentCore V2**。主测试184项：24类业务各3题、24项通用任务、8道代码题、6段各4轮连续对话、8项多模态与检索，以及12个行业各4轮真实Agent任务。题目与验收标准在首次调用前冻结，沿用已部署LoRA，本轮没有重新训练或修改线上路由。部署、目录、策略及权重版本保持一致。
 
-后续revision35修复了向量摘要污染会话的问题，[专项验证](validation/independent_gateway/session-context-2026-12-01/README.zh.md)单独记录；下列广泛评测仍是revision34的冻结结果。
+后续revision35修复了向量摘要污染会话的问题，[专项验证](validation/independent_gateway/session-context-2026-12-01/README.zh.md)单独记录；revision36补充[TLS错误诊断与请求发送前握手中断恢复](validation/independent_gateway/tls-recovery-2026-12-01/README.zh.md)。下列广泛评测仍是revision34的冻结结果。
 
 | 范围 | 严格通过 | 内容通过 | 执行完成 |
 |---|---:|---:|---:|
@@ -96,6 +96,7 @@
 - **会话边界修复**：向量、重排和媒体生成摘要不再作为聊天历史；读取旧记录时兼容处理，避免后续文本任务误判成向量任务并出现无候选。正常文本多轮历史继续保留，前端区分候选过滤与GPU弃选。726项软件测试通过。[专项验证](validation/independent_gateway/session-context-2026-12-01/README.zh.md)
 - **可观测性**：工作台、历史与Agent步骤展示候选证据、选择概率、第二名差距、权重及快照版本。选择概率表示模型倾向，未经业务成功率校准。性能按路由、目标生成、缓存、费用和回退分别统计。
 - **临时错误恢复**：对限流、服务暂不可用、模型未就绪和明确的内部错误采用带抖动的指数退避，并尊重上游Retry-After。同端点最多调用2次，持续失败后由GPU换到合格候选；最多3个端点、6次调用，执行总时限180秒。原模型重试、换模回退、错误码和AWS RequestId分别留档；超时、部分输出及原生媒体任务不自动重放。704项软件测试及合成浏览器恢复验证通过。[恢复规则](docs/SESSION_ROUTING.zh.md#沿用模型与回退的边界) · [验证记录](validation/independent_gateway/transient-recovery-2026-11-27/README.zh.md)
+- **TLS连接恢复与诊断**：确认模型请求尚未发送的临时握手EOF，可在原端点退避重试一次；证书错误、阶段未知或已有部分输出仍停止。SSL底层原因及阶段写入页面、历史和日志，避免只显示空白错误。736项软件测试通过。[诊断、边界与发布验证](validation/independent_gateway/tls-recovery-2026-12-01/README.zh.md)
 
 ## 功能与部署
 

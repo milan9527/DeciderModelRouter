@@ -8,7 +8,9 @@
 
 根域名直接返回网关页面，不再通过 HTML 自动跳转。CloudFront 默认首页为 `gateway/index.html`，静态资源使用 `/gateway/` 绝对路径；前端发布同时刷新 `/` 和 `/gateway/*`。
 
-2026-12-01 **当前API为ECS revision35，前端为聊天工作台版本**。API固定镜像`sha256:54d0d4096b26a1ebafef4b5c5fc6531a540c95d25489ff18ceef647c2480328e`，修复向量摘要污染后续聊天历史的问题；[专项验证](../validation/independent_gateway/session-context-2026-12-01/README.zh.md)包含726项软件测试及8项真实线上检查。
+2026-12-01 **当前API为ECS revision36，前端为聊天工作台版本**。API固定镜像`sha256:99e938fe749359158bb220fecdcd854617f2096bd62f39ac0678d9f369b64dfe`，补充SSL底层原因和连接阶段诊断，对确认请求未发送的临时TLS握手EOF在原端点退避重试一次；证书错误、发送状态未知与部分输出仍停止。736项软件测试和生产镜像TLS检查通过，正式网关的GPT-6.1 Sol与GPT-5.6 Sol调用均完成。[TLS诊断与发布核验](../validation/independent_gateway/tls-recovery-2026-12-01/README.zh.md)。
+
+同日此前API为revision35，镜像`sha256:54d0d4096b26a1ebafef4b5c5fc6531a540c95d25489ff18ceef647c2480328e`，修复向量摘要污染后续聊天历史的问题；[专项验证](../validation/independent_gateway/session-context-2026-12-01/README.zh.md)包含726项软件测试及8项真实线上检查。
 
 随后仅发布聊天界面，普通任务和行业Agent突出显示回答、决策模式与路由执行，参数及说明收进设置，媒体作为聊天附件添加。18项发布测试与合成浏览器检查通过；正式入口真实Liquid选模成功，9个前端文件哈希逐一一致，CloudFront刷新`I2Z9L8CGPE3MWYBIT632NHD6UP`完成。ECS仍为revision35，稳定1/1。[界面发布报告](../validation/independent_gateway/chat-workspace-2026-12-01/README.zh.md)。
 

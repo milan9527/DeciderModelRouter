@@ -42,6 +42,7 @@
 | 固定Liquid LoRA的训练范围、权重校验及复现 | [训练说明](anonymous-evidence-2026-11-26/training/README.zh.md) · [训练代码](anonymous-evidence-2026-11-26/training/train.py) |
 | AWS价格覆盖、长上下文及缓存计价 | [价格报告](pricing-2026-11-26/README.zh.md) |
 | 临时错误退避、同端点重试、受约束换模及独立审计 | [704项软件测试与恢复验证](transient-recovery-2026-11-27/README.zh.md) |
+| TLS错误原因、阶段审计与发送前握手EOF恢复 | [736项软件测试与TLS诊断](tls-recovery-2026-12-01/README.zh.md) |
 | 聊天工作台、Agent多轮展示、附件及选项提示 | [界面发布与真实路由验证](chat-workspace-2026-12-01/README.zh.md) |
 | 历史换序诊断、微调对照及各次发布验收 | [历史文档](../../docs/INDEPENDENT_GATEWAY_HISTORY.zh.md) |
 

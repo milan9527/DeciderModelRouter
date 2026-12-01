@@ -992,10 +992,20 @@ async def execute_selected(
             "上游可能仍在生成，未自动重试或切换模型。",
         ) from exc
     except (ClientError, BotoCoreError) as exc:
+        from app.bedrock_transport import tls_details, tls_message
+
         code = exc.response["Error"]["Code"] if isinstance(exc, ClientError) else type(exc).__name__
+        transport = tls_details(exc)
         detail = (
-            exc.response["Error"].get("Message", "")[:600] if isinstance(exc, ClientError) else ""
+            exc.response["Error"].get("Message", "")[:600] if isinstance(exc, ClientError)
+            else tls_message(transport) if transport else "连接或传输失败，上游结果可能未知。"
         )
+        if transport:
+            logger.warning(
+                "Bedrock TLS failure model=%s invoke_id=%s phase=%s reason=%s retryable=%s",
+                model["id"], model["invoke_id"], transport["transport_phase"],
+                transport["transport_reason"], transport["transport_retryable"],
+            )
         if code == "ThrottlingException":
             logger.warning(
                 "Bedrock target throttled model=%s invoke_id=%s max_output_tokens=%s request_id=%s",

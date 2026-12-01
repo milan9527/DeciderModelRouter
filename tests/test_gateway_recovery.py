@@ -1,10 +1,11 @@
 import asyncio
+import ssl
 from email.utils import formatdate
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, MagicMock
 
 import pytest
-from botocore.exceptions import ClientError, ReadTimeoutError
+from botocore.exceptions import ClientError, ReadTimeoutError, SSLError
 from fastapi import HTTPException
 from test_gateway_conversation import data, events, stream_events
 from test_gateway_persistence import body
@@ -19,6 +20,78 @@ def aws_error(code="ThrottlingException", *, headers=None):
         "ResponseMetadata": {"RequestId": "bedrock-test-request", "HTTPStatusCode": 429,
                              "HTTPHeaders": headers or {}},
     }, "Converse")
+
+
+def ssl_error(*, handshake=True, certificate=False):
+    inner = (ssl.SSLCertVerificationError(1, "CERTIFICATE_VERIFY_FAILED") if certificate
+             else ssl.SSLEOFError(8, "EOF occurred in violation of protocol"))
+    if handshake:
+        inner._gateway_connect_failed = True
+    return SSLError(endpoint_url="https://bedrock.test", error=inner)
+
+
+@pytest.mark.parametrize("stream", [False, True])
+def test_tls_handshake_interruption_retries_same_model_and_persists_reason(client, monkeypatch, stream):
+    monkeypatch.setattr(gateway_execution, "retry_delay", lambda *args: 0)
+    bedrock = gateway_main.app.state.bedrock
+    if stream:
+        success = MagicMock()
+        success.__iter__.return_value = stream_events()
+        bedrock.converse_stream.side_effect = [ssl_error(), {"stream": success}]
+    else:
+        bedrock.converse.side_effect = [ssl_error(), bedrock.converse.return_value]
+    trace = events(client, body(session={"stream": stream}))
+    output = data(trace, "execution")
+    assert output["complete"] and output["retry_count"] == 1 and output["fallback_count"] == 0
+    failure = output["attempts"][0]
+    assert failure["error_code"] == "SSLError" and failure["transport_phase"] == "tls_handshake"
+    assert failure["transport_retryable"] and "EOF" in failure["transport_reason"]
+    assert failure["aws_request_id"] is None and failure["will_retry"]
+    saved = client.get("/api/gateway/history/" + trace[0]["request_id"]).json()
+    assert saved["model_decision_calls"] == 2
+    assert saved["retry_count"] == 1
+
+
+@pytest.mark.parametrize("error,recovery", [
+    (ssl_error(handshake=False), True),
+    (ssl_error(certificate=True), True),
+    (ssl_error(), False),
+])
+def test_ambiguous_or_certificate_tls_failure_and_disabled_recovery_never_retry(client, error, recovery):
+    bedrock = gateway_main.app.state.bedrock
+    bedrock.converse.side_effect = error
+    trace = events(client, body(session={"fallback": recovery}))
+    assert bedrock.converse.call_count == 1 and trace[-1]["type"] == "error"
+    assert "原因：" in trace[-1]["data"]["message"]
+    failure = next(e["data"] for e in trace if e["type"] == "attempt" and e["data"]["status"] == "failed")
+    assert failure["error_code"] == "SSLError"
+    assert not failure["will_retry"] and not failure["will_fallback"]
+
+
+def test_persistent_handshake_error_stops_after_two_without_model_fallback_or_cooldown(client, monkeypatch):
+    monkeypatch.setattr(gateway_execution, "retry_delay", lambda *args: 0)
+    bedrock = gateway_main.app.state.bedrock
+    bedrock.converse.side_effect = ssl_error()
+    trace = events(client, body())
+    assert bedrock.converse.call_count == 2 and trace[-1]["type"] == "error"
+    assert not any(e["type"] == "reroute" for e in trace)
+    assert gateway_main.app.state.history.records.query("USER#tester", "HEALTH#")["items"] == []
+
+
+def test_tls_error_after_text_preserves_partial_answer_without_retry(client):
+    def interrupted():
+        yield {"contentBlockDelta": {"delta": {"text": "已经生成的回答"}}}
+        raise ssl_error(handshake=False)
+
+    stream = MagicMock()
+    stream.__iter__.side_effect = interrupted
+    bedrock = gateway_main.app.state.bedrock
+    bedrock.converse_stream.return_value = {"stream": stream}
+    trace = events(client, body(session={"stream": True}))
+    assert "".join(e["data"]["text"] for e in trace if e["type"] == "delta") == "已经生成的回答"
+    assert trace[-1]["type"] == "error" and bedrock.converse_stream.call_count == 1
+    failure = next(e["data"] for e in trace if e["type"] == "attempt" and e["data"]["status"] == "failed")
+    assert failure["partial_output"] and not failure["will_retry"]
 
 
 @pytest.mark.parametrize("code", [
