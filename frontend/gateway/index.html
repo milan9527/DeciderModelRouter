@@ -7,6 +7,7 @@
     <title>DeciderModelRouter · 智能模型网关</title>
     <link rel="icon" href="/gateway/mark.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/gateway/gateway.css" />
+    <link rel="stylesheet" href="/gateway/chat.css" />
     <script type="module" src="/gateway/gateway.js"></script>
   </head>
   <body>
@@ -80,37 +81,37 @@
           </div>
         </header>
         <main>
-          <section data-view="workspace">
-            <div class="page-heading">
-              <div>
-                <p class="eyebrow">INTELLIGENT ROUTING</p>
-                <h1>一个入口，每次选择都有依据。</h1>
-                <p class="muted">
-                  从任务理解到模型响应，查看完整路径与每一步的开销。
-                </p>
-              </div>
-              <span class="region" id="region">Amazon Bedrock</span>
-            </div>
-            <div class="metrics" id="metrics"></div>
-            <div class="session-bar" data-persistent hidden>
-              <label>当前会话<select id="session-select" aria-label="当前会话"></select></label>
-              <button id="new-session" class="secondary" type="button">＋ 新建会话</button>
-              <button id="rename-session" class="text-button" type="button">重命名</button>
-              <span class="muted">在当前会话继续追问；新建会话可开始新的话题。</span>
-            </div>
-            <section class="panel conversation-panel" data-persistent hidden>
-              <details><summary>当前会话对话记录</summary>
-                <div id="conversation-thread" class="conversation-thread" aria-live="polite"></div>
-              </details>
-            </section>
-            <div class="workspace-grid">
-              <section class="panel request-panel">
-                <div class="panel-heading">
-                  <h2>发起请求</h2>
-                  <span class="tiny">REQUEST</span>
+          <section data-view="workspace" class="chat-workspace">
+            <div class="chat-heading"><div><p class="eyebrow">MODEL ROUTER</p><h1>从一句话，开始解决问题。</h1><p class="muted">自由提问，或从场景模板开始。每一步路由都看得见。</p></div><span class="region" id="region">Amazon Bedrock</span></div>
+            <div class="workspace-modes" aria-label="工作模式"><a href="#workspace" class="selected" aria-current="page">◈ 智能对话</a><a href="#agents" data-persistent hidden>↔ 行业 Agent <span>工具协作与连续任务</span></a></div>
+            <div class="chat-layout">
+              <form id="request-form" class="panel chat-card" novalidate>
+                <div class="chat-session" data-persistent hidden><label class="sr-only" for="session-select">当前会话</label><select id="session-select" aria-label="当前会话"></select><button id="new-session" class="icon-action" type="button" title="开始新话题">＋ 新对话</button><button id="rename-session" class="text-button" type="button">重命名</button></div>
+                <div id="chat-feed" class="chat-feed" role="log" aria-label="聊天消息">
+                  <div id="chat-welcome" class="chat-welcome"><div class="welcome-mark">◈</div><h2>今天想解决什么问题？</h2><p>写代码、分析业务、理解附件，或聊聊你的想法。</p><div class="starter-prompts"><button type="button" data-starter="用一个日常例子解释什么是幂等。">解释一个概念 <span>↗</span></button><button type="button" data-starter="帮我制定一个清晰、可执行的项目计划。请先询问我的项目目标和时间。">梳理工作计划 <span>↗</span></button></div></div>
+                  <div id="conversation-thread" class="conversation-thread" data-persistent hidden></div>
+                  <div id="current-turn" hidden><article class="chat-message user-message"><div class="message-avatar">你</div><div class="message-body"><div class="message-author">你</div><pre id="current-user-text"></pre><div id="current-user-media"></div></div></article><article class="chat-message assistant-message"><div class="message-avatar">◈</div><div class="message-body"><div class="message-author"><strong id="answer-model">模型助手</strong><span id="answer-state" class="muted">正在理解任务</span></div><div id="response" aria-live="polite"></div></div></article></div>
                 </div>
-                <form id="request-form">
-                  <fieldset class="session-options" data-persistent hidden>
+                <div class="chat-composer">
+                  <div class="composer-context"><span id="composer-template">自由输入</span><span id="char-count">0 / 1400</span></div>
+                  <label class="sr-only" for="task">消息内容</label><textarea id="task" rows="3" maxlength="1400" required placeholder="输入消息，或添加附件一起提问…"></textarea>
+                  <div id="media-inputs" class="attachment-list"></div><p id="media-notice" class="footnote" role="status"></p>
+                  <div id="request-error" class="error" role="alert" hidden></div>
+                  <div class="composer-actions"><div class="composer-tools"><button id="attach-file" type="button" class="composer-tool" title="添加图片、录音或视频" aria-label="添加附件"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m8 13 7-7a3 3 0 0 1 4 4L9 20a5 5 0 0 1-7-7L13 2"/><path d="m6 15 9-9"/></svg><span>附件</span></button><input id="media-upload" class="sr-only" type="file" multiple accept="image/png,image/jpeg,image/webp,audio/wav,audio/mpeg,video/mp4,video/webm" aria-label="选择聊天附件" /><button id="open-templates" type="button" class="composer-tool">▦ <span>场景模板</span></button><button id="open-settings" type="button" class="composer-tool">⚙ <span>请求设置</span></button></div><div class="send-actions"><button id="route-only" type="button" class="route-action">仅分析路由</button><button id="cancel" type="button" class="secondary" hidden>停止等待</button><button id="run" class="primary" type="submit">发送 <span>↑</span></button></div></div>
+                  <p class="composer-note">发送后自动选择模型并执行 · Ctrl / ⌘ + Enter 发送</p>
+                </div>
+                <dialog id="template-dialog" class="workspace-dialog"><div class="dialog-heading"><div><h2>选择场景模板</h2><p class="muted">选择后可继续修改，不会立即发送。</p></div><button type="button" class="dialog-close" data-close-dialog aria-label="关闭场景模板">×</button></div><div class="field-row template-search">
+                    <label>场景分类<select id="template-category"><option value="all">全部场景</option></select></label>
+                    <label>搜索模板<input id="template-search" type="search" placeholder="制造、对账、物流、理赔…" /></label>
+                  </div>
+                  <div
+                    id="examples"
+                    class="examples"
+                    aria-label="示例任务"
+                  ></div>
+                  <p id="template-rubric" class="footnote"></p>
+                  </dialog>
+                <dialog id="request-settings" class="workspace-dialog"><div class="dialog-heading"><div><h2>请求设置</h2><p class="muted">将鼠标移到选项文字上，查看作用说明。</p></div><button type="button" class="dialog-close" data-close-dialog aria-label="关闭请求设置">×</button></div><fieldset class="session-options" data-persistent hidden>
                     <legend>会话与调用</legend>
                     <label><input type="checkbox" id="use-history" checked /> 记住上文</label>
                     <label><input type="checkbox" id="use-stickiness" checked /> 优先用上次模型</label>
@@ -119,36 +120,7 @@
                     <label><input type="checkbox" id="use-fallback" checked /> 临时错误自动恢复</label>
                     <label>历史轮数上限 <input type="number" id="history-turns" value="8" min="1" max="16" /></label>
                   </fieldset>
-                  <details id="session-options-help" class="session-help" data-persistent hidden>
-                    <summary>这些选项有什么用？</summary>
-                    <dl>
-                      <dt>记住上文</dt>
-                      <dd>把当前会话之前成功完成的问答一起发给模型，便于继续追问。历史越长，输入Token通常越多。关闭不删除已保存记录，但本次成功回答会开始一条新的上下文链。</dd>
-                      <dt>优先用上次模型</dt>
-                      <dd>开启“记住上文”时，优先继续使用上一轮模型。每轮仍会判断任务；需求、预算或能力条件变化时可以换模型。关闭后每轮重新按策略选模，也可能选中同一个模型。</dd>
-                      <dt>复用提示词缓存</dt>
-                      <dd>支持的模型可复用已处理的相同输入前缀，可能减少耗时和费用；本轮仍会生成新答案。首次请求、内容太短、换模型或缓存过期都可能不命中，以实际缓存读取量为准。</dd>
-                      <dt>实时显示回答</dt>
-                      <dd>支持流式输出的模型会逐段显示答案；关闭后等生成结束再显示。不改变选模策略，也不减少生成的Token。</dd>
-                      <dt>临时错误自动恢复</dt>
-                      <dd>文本调用遇到限流或暂时不可用，且尚未产生内容时，稍等后重试原模型；仍失败再选择符合本次能力与预算的备选。每个端点最多调用2次、最多3个端点，共不超过6次，受180秒总时限约束。关闭后不自动重试或换模；超时、部分输出及非临时错误停止。</dd>
-                      <dt>历史轮数上限</dt>
-                      <dd>默认最多带入8轮，可设1–16轮；一问一答算一轮。内容过长时会先移除最早的完整轮次，实际带入数可能更少。</dd>
-                    </dl>
-                    <p>连续追问可保持默认选项；切换到无关问题或独立测试另一个模板时，建议新建会话，避免上一题影响本次判断。这些开关只控制工作台请求，行业Agent有自己的会话流程。</p>
-                  </details>
-                  <p id="conversation-state" class="footnote" aria-live="polite"></p>
-                  <label
-                    >任务内容 <span class="muted" id="char-count">0 / 1400</span
-                    ><textarea
-                      id="task"
-                      rows="8"
-                      maxlength="1400"
-                      required
-                      placeholder="可以直接打招呼、提问，或描述任务。无需选择模板，网关会按实际内容选择模型。"
-                    ></textarea>
-                  </label>
-                  <div class="field-row">
+                  <div class="settings-section"><h3>输出与附件</h3><div class="field-row">
                     <label>输出类型<select id="output-modality">
                       <option value="auto">自动判断</option>
                       <option value="text">文字答复 / 理解附件</option>
@@ -182,26 +154,7 @@
                   </div>
                   <label id="edit-target-options" hidden>要修改的对象<input id="edit-target" maxlength="1000" placeholder="例如：红色汽车" /></label>
                   <label id="rerank-options" hidden>候选文档（每行一条，最多 20 条）<textarea id="rerank-documents" rows="4"></textarea></label>
-                  <label>添加图片、录音或视频<input id="media-upload" type="file" multiple
-                    accept="image/png,image/jpeg,image/webp,audio/wav,audio/mpeg,video/mp4,video/webm" /></label>
-                  <p class="footnote">图片 ≤ 3.5 MB，录音 ≤ 10 MB，视频 ≤ 20 MB。语音回复的录音输入需 16kHz / 16 位 / 单声道 WAV，最长 30 秒。文件按账户私有保存。</p>
-                  <div id="media-inputs"></div>
-                  <p id="media-notice" class="footnote" role="status"></p>
-                  <div class="field-row template-search">
-                    <label>场景分类<select id="template-category"><option value="all">全部场景</option></select></label>
-                    <label>搜索模板<input id="template-search" type="search" placeholder="制造、对账、物流、理赔…" /></label>
-                  </div>
-                  <div
-                    id="examples"
-                    class="examples"
-                    aria-label="示例任务"
-                  ></div>
-                  <p id="template-rubric" class="footnote"></p>
-                  <div class="form-divider"></div>
-                  <label
-                    >决策模型 · GPU 服务<select id="provider"></select
-                  ></label>
-                  <fieldset>
+                  <p class="footnote">支持图片 ≤ 3.5 MB、录音 ≤ 10 MB、视频 ≤ 20 MB，每次最多4个附件。文件按账户私有保存。语音回复的录音输入需16kHz、16位、单声道WAV，最长30秒。</p></div><div class="settings-section"><h3>费用与能力</h3><fieldset>
                     <legend>路由偏好</legend>
                     <div class="tier-control">
                       <label
@@ -283,64 +236,16 @@
                         checked
                       />允许美国跨区域推理</label
                     >
-                    <label
-                      >运行模式<select id="mode">
-                        <option value="live">实时调用</option>
-                        <option value="replay">流程回放 · 不调用模型</option>
-                      </select></label
-                    >
+
                   </details>
-                  <p class="form-note" id="mode-note">
-                    参考费用用于选模，不是实际账单；不含 GPU 决策成本。
-                  </p>
-                  <div
-                    id="request-error"
-                    class="error"
-                    role="alert"
-                    hidden
-                  ></div>
-                  <button id="run" class="primary" type="submit">
-                    路由并执行 <span>→</span>
-                  </button>
-                  <div class="secondary-actions">
-                    <button id="route-only" type="button">仅分析路由</button
-                    ><button id="cancel" type="button" hidden>停止等待</button>
-                  </div>
-                </form>
-              </section>
-              <div class="results-column">
-                <section class="panel process-panel">
-                  <div class="panel-heading">
-                    <h2><i class="live-dot"></i> 请求路径</h2>
-                    <span id="run-badge" class="badge">等待请求</span>
-                  </div>
-                  <div id="stages" class="stages" aria-live="polite"></div>
-                  <div class="trace-meta">
-                    <code id="request-id">REQUEST ID · —</code
-                    ><span id="wall-clock">等待开始</span>
-                  </div>
-                </section>
-                <section class="panel selection-panel">
-                  <div class="panel-heading">
-                    <h2>路由决策</h2>
-                    <span class="tiny">WHY THIS MODEL</span>
-                  </div>
-                  <div id="decision">
-                    <div class="empty-state">
-                      <div class="route-art" aria-hidden="true">
-                        <span>任务</span><i></i><b>◈</b><i></i><span>模型</span>
-                      </div>
-                      <h3>让任务决定模型</h3>
-                      <p>
-                        第一次 GPU 判断任务需求，<br />第二次依据评测、费用和约束选择 Bedrock 配置。
-                      </p>
-                    </div>
-                  </div>
-                </section>
-                <section class="panel detail-panel">
-                  <div class="tabs" role="tablist" aria-label="运行详情">
+                  </div><p class="form-note" id="mode-note">参考费用用于选模，不是实际账单；不含GPU决策成本。</p><button type="button" class="primary settings-done" data-close-dialog>完成设置</button></dialog>
+              </form>
+              <aside class="routing-rail" aria-label="决策与路由执行">
+                <section class="panel routing-controls"><div class="rail-title"><span class="live-dot"></span><h2>决策与路由</h2><span class="mode-chip" id="decision-mode-label">两阶段决策</span></div><label>决策模型<select id="provider" form="request-form"></select></label><label>决策模式<select id="mode" form="request-form"><option value="live">实时决策 · 自动选择模型</option><option value="replay">流程回放 · 不调用模型</option></select></label></section>
+                <section class="panel process-panel"><div class="panel-heading"><h2>路由执行</h2><span id="run-badge" class="badge">等待请求</span></div><div id="stages" class="stages" aria-live="polite"></div><p id="conversation-state" class="footnote" aria-live="polite"></p><div class="trace-meta"><code id="request-id">REQUEST ID · —</code><span id="wall-clock">等待开始</span></div></section>
+                <section class="panel detail-panel"><div class="tabs" role="tablist" aria-label="运行详情">
                     <button role="tab" data-tab="response" aria-selected="true">
-                      模型响应</button
+                      路由决策</button
                     ><button
                       role="tab"
                       data-tab="candidates"
@@ -353,12 +258,7 @@
                       事件记录
                     </button>
                   </div>
-                  <div id="response" data-tabpanel="response" role="tabpanel">
-                    <p class="empty-copy">
-                      执行后，模型的实际输出将显示在这里。
-                    </p>
-                  </div>
-                  <div
+                  <div data-tabpanel="response" role="tabpanel"><div id="decision"><div class="empty-state"><div class="route-art" aria-hidden="true"><span>任务</span><i></i><b>◈</b><i></i><span>模型</span></div><h3>等待你的第一条消息</h3><p>先理解任务，再选择合适的模型。</p></div></div></div><div
                     id="candidates"
                     data-tabpanel="candidates"
                     role="tabpanel"
@@ -383,36 +283,23 @@
                     </button>
                   </div>
                 </section>
-              </div>
+                <details class="panel routing-metrics"><summary>本次性能与费用</summary><div class="metrics" id="metrics"></div></details>
+              </aside>
             </div>
           </section>
-          <section data-view="agents" hidden>
-            <div class="page-heading"><div><p class="eyebrow">INDUSTRY AGENTS</p><h1>从业务查询到复杂决策，观察模型如何变化。</h1>
-              <p class="muted">在同一Agent会话中连续追问，查看实际模型、原生工具调用和沿用或切换原因。</p></div></div>
-            <p id="agent-runtime-state" class="region"></p>
-            <div class="agent-layout">
-              <section class="panel agent-input">
-                <label>行业场景<select id="agent-scenario"></select></label>
-                <p id="agent-context"></p>
-                <details><summary>查看演示业务数据与规则</summary><p class="footnote">数据为合成业务记录，工具实际读取这些记录，不连接生产业务系统。</p>
-                  <pre id="agent-data"></pre><p id="agent-policy"></p></details>
-                <p class="footnote">业务验收要点：<span id="agent-acceptance"></span></p>
-                <div id="agent-turns"></div>
-                <button type="button" class="secondary" id="agent-advanced" hidden>进阶追问：跨区域计费一致性</button>
-                <button type="button" class="secondary" id="agent-summary" disabled>追问：简短总结上一条回答</button>
-                <form id="agent-form">
-                  <label>本轮任务 / 自由追问<textarea id="agent-prompt" rows="5" maxlength="1400" required></textarea></label>
-                  <label>成本与能力偏好<select id="agent-tier"><option value="medium">自动均衡</option><option value="low">优先节省</option><option value="high">优先能力</option></select></label>
-                  <label>每次模型输出上限<select id="agent-budget"><option value="4096">4,096 tokens</option><option value="8192">8,192 tokens</option><option value="16384" selected>16,384 tokens</option></select></label>
-                  <div class="dialog-actions"><button class="primary" id="agent-send">发送本轮任务</button><button class="secondary" type="button" id="agent-new">新建会话</button></div>
+          <section data-view="agents" class="chat-workspace" hidden>
+            <div class="chat-heading"><div><p class="eyebrow">INDUSTRY AGENT</p><h1>让 Agent 和你一起推进任务。</h1><p class="muted">围绕业务连续追问，实时查看工具调用、模型决策与执行进度。</p></div></div>
+            <div class="workspace-modes" aria-label="工作模式"><a href="#workspace">◈ 智能对话</a><a href="#agents" class="selected" aria-current="page">↔ 行业 Agent <span>工具协作与连续任务</span></a></div>
+            <div class="chat-layout agent-chat-layout">
+              <section class="panel chat-card agent-chat-card"><div class="chat-session"><label class="sr-only" for="agent-scenario">行业场景</label><select id="agent-scenario" aria-label="行业场景"></select><button class="icon-action" type="button" id="agent-new">＋ 新对话</button></div>
+                <div class="chat-feed" id="agent-chat-feed" role="log" aria-label="Agent对话"><div class="agent-scene"><span class="mode-chip">场景已就绪</span><p id="agent-context"></p><p class="muted">从建议任务开始，也可以直接输入自己的问题。</p></div><div id="agent-chat"></div></div>
+                <form id="agent-form" class="chat-composer"><div class="composer-context"><span>与行业 Agent 对话</span><span>最多1400字</span></div><label class="sr-only" for="agent-prompt">本轮任务 / 自由追问</label><textarea id="agent-prompt" rows="3" maxlength="1400" required placeholder="输入业务问题，或继续追问…"></textarea><div class="composer-actions"><div class="composer-tools"><button type="button" class="composer-tool" id="agent-open-templates">▦ 建议任务</button><button type="button" class="composer-tool" id="agent-summary" disabled>↳ 总结上文</button><button type="button" class="composer-tool" id="agent-open-settings">⚙ 设置</button></div><button class="primary" id="agent-send">发送 <span>↑</span></button></div><p class="composer-note" id="agent-session-label" aria-live="polite"></p>
+                  <dialog id="agent-template-dialog" class="workspace-dialog"><div class="dialog-heading"><div><h2>建议任务</h2><p class="muted">选择任务后可编辑，再发送给Agent。</p></div><button type="button" class="dialog-close" data-close-dialog aria-label="关闭建议任务">×</button></div><div id="agent-turns"></div><button type="button" class="secondary" id="agent-advanced" hidden>进阶追问：跨区域计费一致性</button></dialog>
+                  <dialog id="agent-settings-dialog" class="workspace-dialog"><div class="dialog-heading"><div><h2>Agent设置</h2><p class="muted">将鼠标移到选项文字上，查看作用说明。</p></div><button type="button" class="dialog-close" data-close-dialog aria-label="关闭Agent设置">×</button></div><label>成本与能力偏好<select id="agent-tier"><option value="medium">自动均衡</option><option value="low">优先节省</option><option value="high">优先能力</option></select></label><label>每次模型输出上限<select id="agent-budget"><option value="4096">4,096 tokens</option><option value="8192">8,192 tokens</option><option value="16384" selected>16,384 tokens</option></select></label><details class="settings-section"><summary>场景资料与验收依据</summary><p class="footnote">工具读取以下演示业务数据。</p><pre id="agent-data"></pre><p id="agent-policy"></p><p class="footnote">验收要点：<span id="agent-acceptance"></span></p></details><details class="settings-section"><summary>运行场景验证</summary><p class="footnote">新建会话并依次执行4轮任务，每轮最多6次模型调用，按实际调用产生费用。</p><button type="button" class="secondary" id="agent-run-all">新会话运行四轮验证</button></details><button type="button" class="primary settings-done" data-close-dialog>完成设置</button></dialog>
                 </form>
-                <button type="button" class="secondary" id="agent-run-all">新会话运行四轮验证</button>
-                <p class="footnote">从第一次调用起，GPU先判断需求、选择模型，再由目标模型回答或调用工具。每轮最多6次模型调用，四轮最多24次；按实际调用产生费用，首次可能等待Runtime启动。</p>
-                <p id="agent-session-label" aria-live="polite"></p>
               </section>
-              <div><div class="metrics" id="agent-metrics"></div><section class="panel" id="agent-result" aria-live="polite"></section></div>
-            </div>
-            <section class="panel"><div class="panel-heading"><h2>Agent会话历史</h2><span class="tiny">按账户持久保存</span></div><div id="agent-history"></div></section>
+              <aside class="routing-rail" aria-label="Agent决策与执行"><section class="panel routing-controls"><div class="rail-title"><span class="live-dot"></span><h2>Agent 决策与执行</h2></div><div class="agent-mode-summary"><strong>每步自动路由</strong><span>理解任务 → 选择模型 → 回答或调用工具</span></div><p id="agent-runtime-state" class="footnote"></p></section><section class="panel" id="agent-result" aria-live="polite"></section><details class="panel routing-metrics"><summary>本轮性能与费用</summary><div class="metrics" id="agent-metrics"></div></details></aside>
+            </div><details class="panel agent-history-panel"><summary>历史 Agent 会话</summary><div id="agent-history"></div></details>
           </section>
           <section data-view="models" hidden>
             <section class="panel padded-panel">

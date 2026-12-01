@@ -1,6 +1,7 @@
 const $ = (s) => document.querySelector(s);
 import { IndustryAgents } from "./agents.js";
 import { noRoutePresentation, decisionConfidenceHTML, evidencePresentationHTML, selectionAdapterHTML, pricingHTML } from "./decision-details.js";
+import { nearBottom, scrollChat, updateWelcome } from "./chat-ui.js";
 const $$ = (s) => [...document.querySelectorAll(s)];
 const date = (v) => new Date(v).toLocaleString("zh-CN", { hour12: false });
 const labels = { running: "处理中", executed: "已完成", selected: "已选模", no_route: "未选模", incomplete: "输出未完成", error: "失败", interrupted: "已中断", completed: "已完成" };
@@ -38,6 +39,7 @@ export class Workspace {
     this.sessionId = null;
     this.rows = [];
     this.selectedRecord = null;
+    this.activeRunId = null;
     clearTimeout(this.pollTimer);
     clearTimeout(this.effectPollTimer);
     ["#history-detail", "#session-dialog"].forEach((id) => $(id).close());
@@ -47,6 +49,7 @@ export class Workspace {
     $("#password-form").reset();
     $("#user-form").reset();
     $("#reset-password-form").reset();
+    updateWelcome();
   }
   async enter(user, catalog) {
     this.reset();
@@ -96,17 +99,25 @@ export class Workspace {
     } : {};
   }
   async refreshConversation() {
+    if (!this.enabled) return;
+    const requestNumber = this.conversationRequest = (this.conversationRequest || 0) + 1;
     const epoch = this.epoch, session = this.sessionId;
     const page = await this.api("/gateway/history?session_id=" + session + "&limit=16&days=180");
     const records = await Promise.all(page.items.map((r) => this.api("/gateway/history/" + r.id)));
-    if (epoch !== this.epoch || session !== this.sessionId) return;
-    $("#conversation-thread").innerHTML = records.reverse().map((r) => {
+    if (epoch !== this.epoch || session !== this.sessionId || requestNumber !== this.conversationRequest) return;
+    const follow = nearBottom();
+    $("#conversation-thread").innerHTML = records.reverse().filter((r) => r.id !== this.activeRunId).map((r) => {
       const result = r.events.find((e) => e.stage === "execution" && e.status === "completed")?.data;
       const partial = r.events.filter((e) => e.type === "delta").map((e) => e.data.text).join("");
-      return `<article class="conversation-turn"><p><strong>你</strong> · ${this.esc(date(r.created_at))}</p><pre>${this.esc(r.request.task.text)}</pre>${mediaHTML(r.request.task.attachments)}
-        <p><strong>${this.esc(r.model || "网关")}</strong> · ${this.esc(labels[r.status] || r.status)}</p>
-        <pre>${this.esc(result?.text || partial || r.error?.message || "本轮没有完成的目标回答")}</pre>${mediaHTML(result?.artifacts)}</article>`;
-    }).join("") || '<p class="empty-copy">此会话还没有消息。</p>';
+      const saved = r.events.findLast((e) => e.stage === "selection" && e.status === "completed")?.data?.selection;
+      const fallback = r.status === "no_route" ? noRoutePresentation(saved).message
+        : r.status === "selected" ? "已完成路由决策，本轮未调用目标模型。"
+        : r.mode === "replay" ? "流程回放结束，未调用模型。" : "本轮没有完成的目标回答";
+      return `<div class="conversation-turn" data-chat-run="${this.esc(r.id)}"><article class="chat-message user-message"><div class="message-avatar">你</div><div class="message-body"><div class="message-author">你 <span>${this.esc(date(r.created_at))}</span></div><pre>${this.esc(r.request.task.text)}</pre>${mediaHTML(r.request.task.attachments)}</div></article>
+        <article class="chat-message assistant-message"><div class="message-avatar">◈</div><div class="message-body"><div class="message-author"><strong>${this.esc(r.model || "模型助手")}</strong><span>${this.esc(labels[r.status] || r.status)}</span></div><pre>${this.esc(result?.text || partial || r.error?.message || fallback)}</pre>${mediaHTML(result?.artifacts)}</div></article></div>`;
+    }).join("");
+    updateWelcome();
+    if (follow) scrollChat();
   }
   page(page) {
     if (!this.enabled) return;
@@ -308,7 +319,12 @@ export class Workspace {
     $("#reset-user").innerHTML = page.items.filter((u) => u.username !== this.user.username).map((u) => `<option value="${this.esc(u.username)}">${this.esc(u.username)}</option>`).join("");
   }
   bind() {
-    $("#session-select").onchange = () => { this.sessionId = $("#session-select").value; this.renderSessions(); this.action(() => this.refreshHistory()); };
+    const resetConversation = () => {
+      this.activeRunId = null;
+      $("#conversation-thread").innerHTML = "";
+      document.dispatchEvent(new Event("gateway-session-change"));
+    };
+    $("#session-select").onchange = () => { this.sessionId = $("#session-select").value; resetConversation(); this.renderSessions(); this.action(() => this.refreshHistory()); };
     const sessionDialog = (rename) => {
       this.renaming = rename;
       $("#session-dialog-title").textContent = rename ? "重命名会话" : "新建会话";
@@ -321,6 +337,7 @@ export class Workspace {
     $("#session-form").onsubmit = (e) => { e.preventDefault(); this.action(async () => {
       const item = await this.api("/gateway/sessions" + (this.renaming ? "/" + this.sessionId : ""), { title: $("#session-title").value });
       this.sessions = [item, ...this.sessions.filter((s) => s.id !== item.id)];
+      if (!this.renaming) resetConversation();
       this.sessionId = item.id; this.renderSessions(); $("#session-dialog").close();
       this.notify("会话已保存"); await this.refreshHistory();
     }, e.submitter); };

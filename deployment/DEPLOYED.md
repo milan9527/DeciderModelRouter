@@ -1,6 +1,6 @@
 # 已部署环境
 
-最近发布日期：2026-11-27。
+最近发布日期：2026-12-01。
 
 ## DeciderModelRouter 独立服务（2026-11-25）
 
@@ -8,7 +8,11 @@
 
 根域名直接返回网关页面，不再通过 HTML 自动跳转。CloudFront 默认首页为 `gateway/index.html`，静态资源使用 `/gateway/` 绝对路径；前端发布同时刷新 `/` 和 `/gateway/*`。
 
-2026-11-27 **当前临时错误恢复版本：ECS revision34 / Python3.12 ARM64**，API固定镜像 `sha256:fa6d13e6ec1d87cf8d6a970dbc5666c3ed7a735398f75f64fa35993edb3cd774`。明确临时错误先指数退避重试原端点，持续失败才重新选模；每端点最多2次、最多3端点/6次调用，共用180秒执行时限并尊重Retry-After。超时、已有部分输出及原生媒体任务不自动重放。704项软件测试与合成浏览器恢复验证通过。
+2026-12-01 **当前API为ECS revision35，前端为聊天工作台版本**。API固定镜像`sha256:54d0d4096b26a1ebafef4b5c5fc6531a540c95d25489ff18ceef647c2480328e`，修复向量摘要污染后续聊天历史的问题；[专项验证](../validation/independent_gateway/session-context-2026-12-01/README.zh.md)包含726项软件测试及8项真实线上检查。
+
+随后仅发布聊天界面，普通任务和行业Agent突出显示回答、决策模式与路由执行，参数及说明收进设置，媒体作为聊天附件添加。18项发布测试与合成浏览器检查通过；正式入口真实Liquid选模成功，9个前端文件哈希逐一一致，CloudFront刷新`I2Z9L8CGPE3MWYBIT632NHD6UP`完成。ECS仍为revision35，稳定1/1。[界面发布报告](../validation/independent_gateway/chat-workspace-2026-12-01/README.zh.md)。
+
+2026-11-27 **此前临时错误恢复版本：ECS revision34 / Python3.12 ARM64**，API固定镜像 `sha256:fa6d13e6ec1d87cf8d6a970dbc5666c3ed7a735398f75f64fa35993edb3cd774`。明确临时错误先指数退避重试原端点，持续失败才重新选模；每端点最多2次、最多3端点/6次调用，共用180秒执行时限并尊重Retry-After。超时、已有部分输出及原生媒体任务不自动重放。704项软件测试与合成浏览器恢复验证通过。
 
 ECS稳定1/1；沿用原IAM角色、环境变量、密钥引用、GPU和AgentCore配置，仅更换API镜像。7个前端对象逐一核验，CloudFront刷新 `IDNLOBXR49FPDDEPAHQSU20FGB` 完成，根域名200无跳转、S3匿名403。此前104项质量与决策延迟结果仍归属revision33，本次未重新训练或重跑该质量批次。[本次报告](../validation/independent_gateway/transient-recovery-2026-11-27/README.zh.md) · [部署核验](../validation/independent_gateway/transient-recovery-2026-11-27/deployment-verification.json)。本机审计目录 `.deployment/transient-recovery-20261127/`。
 

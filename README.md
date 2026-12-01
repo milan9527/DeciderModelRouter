@@ -106,6 +106,7 @@
 [服务架构与请求时序](docs/INDEPENDENT_SERVICE.zh.md) · [决策流程](docs/BEDROCK_CLASSIFIED_ROUTING.zh.md) · [下载SVG](docs/diagrams/decider-model-router-aws.zh.svg) · [下载高清PNG](docs/diagrams/decider-model-router-aws.zh.png)
 
 - **行业Agent**：12个行业、每个4轮任务，支持自由追问。Strands Agent运行于AgentCore Runtime V2，经本项目模型入口调用原生工具和目标模型；业务记录明确标为合成数据。[行业说明](docs/INDUSTRY_AGENTS.zh.md)
+- **聊天工作台**：普通任务和行业Agent采用连续聊天界面，可选模板或自由输入；决策模式、路由执行、模型切换与工具调用突出显示。请求参数集中在设置中，选项说明支持悬停、键盘聚焦和点击；普通聊天通过附件按钮上传图片、音频及视频。[操作说明](docs/SESSION_ROUTING.zh.md#工作台选项怎么用)
 - **会话与历史**：按账户隔离并持久保存，支持完整成功历史、轮次裁剪、并发保护及私有附件复用；每轮由GPU决定沿用或切换配置。[会话路由与API](docs/SESSION_ROUTING.zh.md)
 - **缓存、流式与恢复**：支持已核验型号的Bedrock原生缓存和流式输出；临时错误先退避重试，再按需要重新选模。关闭“临时错误自动恢复”后仅调用一次；部分输出或超时不自动重试。
 - **自由输入与模板**：27个模板包含6个简单通用场景、12个行业任务及检索、多模态示例。模板仅填写输入，不参与分类匹配，支持任意自由任务。

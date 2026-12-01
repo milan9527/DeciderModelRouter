@@ -166,6 +166,8 @@ def test_release_contains_every_local_javascript_import():
     for source in root.glob("*.js"):
         for module in re.findall(r'from\s+["\']\./([^"\']+)["\']', source.read_text()):
             assert module in deploy.ASSETS, f"{source.name} imports unpublished {module}"
+    for asset in re.findall(r'(?:href|src)="/gateway/([^"]+)"', (root / "index.html").read_text()):
+        assert asset in deploy.ASSETS, f"index.html references unpublished {asset}"
 
 
 def test_task_clone_preserves_roles_secrets_gpu_and_sidecars():

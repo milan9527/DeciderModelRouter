@@ -1,4 +1,5 @@
 import { noRoutePresentation, decisionConfidenceHTML, evidencePresentationHTML, selectionAdapterHTML, runtimeObservationsHTML, taskScoreSummaryHTML, pricingHTML } from "./decision-details.js";
+import { initChatUI, nearBottom, scrollChat, updateWelcome, resizeComposer } from "./chat-ui.js";
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 const esc = (value) =>
@@ -84,6 +85,8 @@ const workspace = new Workspace({
     $("#rerank-documents").value = (request.task.media_options?.documents || []).join("\n");
     renderMediaInputs(); updateMediaOptions();
     $("#char-count").textContent = `${$("#task").value.length} / 1400`;
+    $("#composer-template").textContent = catalog.examples.find((e) => e.id === activeTemplateId)?.title || "历史任务";
+    resizeComposer();
     updateMode();
   },
 });
@@ -124,6 +127,11 @@ function resetRun() {
   $("#request-id").textContent = "REQUEST ID · —";
   $("#wall-clock").textContent = "等待开始";
   $("#export").disabled = true;
+  $("#current-turn").hidden = true;
+  $("#current-user-text").textContent = "";
+  $("#current-user-media").innerHTML = "";
+  workspace.activeRunId = null;
+  updateWelcome();
   render();
 }
 function showLogin() {
@@ -133,6 +141,15 @@ function showLogin() {
   renderMediaInputs();
   controller?.abort();
   workspace.reset();
+  $$("dialog[open]").forEach((dialog) => dialog.close());
+  $("#current-turn").hidden = true;
+  $("#current-user-text").textContent = "";
+  $("#current-user-media").innerHTML = "";
+  $("#response").innerHTML = "";
+  $("#task").value = "";
+  $("#char-count").textContent = "0 / 1400";
+  $("#composer-template").textContent = "自由输入";
+  activeTemplateId = null;
   history = [];
   $("#app").hidden = true;
   $("#auth").hidden = false;
@@ -151,6 +168,7 @@ async function enter(user) {
     )
     .join("");
   $("#provider").value = catalog.decision_service.default_provider;
+  $("#decision-mode-label").textContent = catalog.decision_service.routing_mode === "joint" ? "联合决策" : "两阶段决策";
   $("#template-category").innerHTML = '<option value="all">全部场景</option>' +
     [...new Set(catalog.examples.map((e) => e.category))].map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
   renderTemplates();
@@ -235,6 +253,10 @@ function setExample(id) {
   $("#edit-target").value = example.media_options?.edit_target || "";
   updateMediaOptions();
   $("#template-rubric").textContent = "验收参考：" + (example.rubric || []).join("；");
+  $("#composer-template").textContent = example.title;
+  $("#template-dialog").close();
+  resizeComposer();
+  $("#task").focus();
 }
 function renderTemplates() {
   if (!catalog) return;
@@ -257,11 +279,11 @@ function updateMediaOptions() {
   $("#media-notice").textContent = scenario?.status === "unavailable"
     ? "当前区域没有此操作的可执行模型；仍可分析路由并查看原因。"
     : output === "audio" ? "Nova 2 Sonic 支持英语、西班牙语等语音；本次已验证英语，暂不支持中文语音。每次生成一段回复。"
-    : "可直接自由输入，也可结合附件提问。模板只提供示例。";
+    : "";
 }
 function renderMediaInputs() {
   $("#media-inputs").innerHTML = mediaInputs.map((a, i) =>
-    `<div class="media-input"><span>${esc({ image: "图片", audio: "录音", video: "视频" }[a.kind])} · ${esc(a.id.slice(0, 8))}${a.size ? ` · ${(a.size / 1000).toFixed(0)} KB` : ""}</span><button type="button" class="text-button" data-remove-media="${i}">移除</button></div>`).join("");
+    `<div class="media-input">${a.kind === "image" && /^[a-f0-9]{32}$/.test(a.id) ? `<img src="/api/gateway/media/${a.id}" alt="" />` : '<span class="attachment-icon">↗</span>'}<span>${esc(a.name || { image: "图片", audio: "录音", video: "视频" }[a.kind])}${a.size ? `<small>${(a.size / 1000).toFixed(0)} KB</small>` : ""}</span><button type="button" class="text-button" data-remove-media="${i}" aria-label="移除${esc(a.name || "附件")}">×</button></div>`).join("");
 }
 function renderMediaCapabilities() {
   const scenarios = catalog.media?.scenarios || [];
@@ -276,6 +298,7 @@ async function uploadMedia() {
   if (files.length + mediaInputs.length > 4) { showError("每次请求最多四个附件。"); return; }
   uploadBusy = true;
   $("#media-upload").disabled = true;
+  $("#attach-file").disabled = true;
   $("#media-notice").textContent = "正在上传到私有媒体存储…";
   try {
     for (const file of files) {
@@ -289,14 +312,16 @@ async function uploadMedia() {
       const data = await response.json();
       if (epoch !== mediaEpoch) return;
       if (!response.ok) throw new Error(errorMessage(data));
-      mediaInputs.push(data); renderMediaInputs();
+      mediaInputs.push({ ...data, name: file.name }); renderMediaInputs();
     }
     if (!$("#task").value.trim()) $("#task").value = "请分析上传的内容并用中文说明。";
+    $("#task").dispatchEvent(new Event("input"));
     updateMediaOptions();
   } catch (error) {
     if (epoch === mediaEpoch) { showError(error.message); $("#media-notice").textContent = error.message; }
   } finally {
     uploadBusy = false; $("#media-upload").disabled = false; $("#media-upload").value = "";
+    $("#attach-file").disabled = false;
   }
 }
 async function pollMediaJob(job, epoch) {
@@ -314,7 +339,7 @@ function updateMode() {
   const replay = $("#mode").value === "replay";
   $("#run").innerHTML = replay
     ? "查看流程回放 <span>→</span>"
-    : "路由并执行 <span>→</span>";
+    : "发送 <span>↑</span>";
   $("#mode-note").textContent = replay
     ? "回放仅演示规则路径，不调用 GPU 或 Bedrock，也不产生模型性能数据。"
     : "参考费用用于选模，不是实际账单；不含 GPU 决策成本。";
@@ -412,13 +437,15 @@ function renderDecision() {
     <div class="winner"><div class="winner-icon">◈</div><div><h3>${esc(model?.name || (selection ? noRoute.title : "已完成任务分类"))}</h3>
     <code>${esc(model?.id || (selection ? noRoute.code : flow.model || "流程回放"))}</code>
     <small>${esc(s?.selected_benchmark?.benchmark_configuration || "等待策略筛选")}</small></div></div>
-    <div class="profile-chips">${chips.map(([k, v]) => `<span>${esc(k)} · ${esc(v)}</span>`).join("")}</div>
+    ${s ? `<p class="decision-summary">${s.candidate_count} 个候选配置 · 决策 ${ms(s.decision_ms)}</p>` : ""}
     ${s && !model ? `<p class="reason">${esc(noRoute.message)}</p>` : ""}
+    <details class="decision-explanation"><summary>需求判断与选模依据</summary>
+    <div class="profile-chips">${chips.map(([k, v]) => `<span>${esc(k)} · ${esc(v)}</span>`).join("")}</div>
     ${flow.profile_adjustment ? `<p class="footnote">${esc(flow.profile_adjustment)} GPU 原始类别：${esc(flow.assessed_profile?.workflow)}。</p>` : ""}
     ${s ? `<div class="reason">${esc(s.tier_reason)} ${esc(s.reason)}</div><div class="selection-meta"><span>${s.candidate_count} 个符合本轮判断的配置</span><span>${s.selection_source === "gpu_decision_model" ? `${s.evaluated_configurations || 0} 个参与 GPU 判断 · ${s.decision_calls?.length || 0} 次 GPU 请求` : `${s.frontier.length} 个非劣候选`}</span><span>${s.selection_source === "gpu_decision_model" ? `${s.decision_mode === "two_stage" ? "两阶段决策" : s.decision_mode === "joint" ? "联合决策" : "选模"}耗时 ${ms(s.decision_ms)} · 直接实测 + 外部参考` : "流程回放"}</span></div>${s.benchmark_group ? `<p class="footnote">本轮评测：${esc(s.benchmark_group.source)} ${esc(s.benchmark_group.release || "")} · ${s.benchmark_group.metrics.map(esc).join(" / ")}。</p>` : ""}` : ""}
     ${evidencePresentationHTML(s?.evidence_presentation, esc)}
     ${selectionAdapterHTML(s?.selection_adapter, esc)}
-    ${decisionConfidenceHTML(s?.decision_distribution, esc)}</div>`;
+    ${decisionConfidenceHTML(s?.decision_distribution, esc)}</details></div>`;
 }
 function renderCandidates() {
   const s = selection?.selection;
@@ -550,15 +577,21 @@ function renderOutput() {
   if (!execution) return;
   const usage = execution.usage;
   $("#response").innerHTML =
-    `<div class="output-meta"><span>${execution.complete ? "已返回完整输出" : "输出未完成"}</span><span>停止原因：${esc(execution.stop_reason || "—")}</span><span>${esc(execution.cache?.total_input_tokens ?? usage?.inputTokens ?? usage?.input_tokens ?? "未知")} 总输入 / ${esc(usage?.outputTokens ?? usage?.output_tokens ?? "未知")} 输出 Token</span>${execution.output_budget ? `<span>本次输出上限 ${esc(execution.output_budget.effective_max_tokens)} / 请求上限 ${esc(execution.output_budget.requested_max_tokens)}</span>` : ""}</div>
-    ${execution.cache ? `<p class="footnote">缓存${execution.cache.observed ? `：读 ${execution.cache.read_tokens} / 写 ${execution.cache.write_tokens} Token` : "：尚未收到缓存用量，不能认定命中"} · 首字 ${ms(execution.timings?.ttft_ms)} · 原模型重试 ${execution.retry_count || 0} 次 · 换模回退 ${execution.fallback_count || 0} 次 · 实际模型 ${esc(execution.model_id)}</p>` : ""}
-    <pre class="output">${esc(execution.text ?? JSON.stringify(execution, null, 2))}</pre>
+    `<pre class="output">${esc(execution.text ?? JSON.stringify(execution, null, 2))}</pre>
     ${mediaHTML(execution.artifacts)}
     ${execution.media_job ? `<p id="media-job-state">视频任务：${esc(execution.media_job.status)}</p><div id="media-job-output"></div>` : ""}
-    <p class="footnote">此状态描述输出是否完整，业务正确性尚需验证。</p>`;
+    <details class="message-details"><summary>输出详情与用量</summary><div class="output-meta"><span>${execution.complete ? "已返回完整输出" : "输出未完成"}</span><span>停止原因：${esc(execution.stop_reason || "—")}</span><span>${esc(execution.cache?.total_input_tokens ?? usage?.inputTokens ?? usage?.input_tokens ?? "未知")} 总输入 / ${esc(usage?.outputTokens ?? usage?.output_tokens ?? "未知")} 输出 Token</span>${execution.output_budget ? `<span>本次输出上限 ${esc(execution.output_budget.effective_max_tokens)} / 请求上限 ${esc(execution.output_budget.requested_max_tokens)}</span>` : ""}</div>
+    ${execution.cache ? `<p class="footnote">缓存${execution.cache.observed ? `：读 ${execution.cache.read_tokens} / 写 ${execution.cache.write_tokens} Token` : "：尚未收到缓存用量，不能认定命中"} · 首字 ${ms(execution.timings?.ttft_ms)} · 原模型重试 ${execution.retry_count || 0} 次 · 换模回退 ${execution.fallback_count || 0} 次 · 实际模型 ${esc(execution.model_id)}</p>` : ""}
+    <p class="footnote">此状态描述输出是否完整，业务正确性尚需验证。</p></details>`;
   if (execution.media_job) pollMediaJob(execution.media_job, mediaEpoch);
 }
+function renderChatError(message) {
+  const partial = $("#stream-output")?.textContent;
+  $("#response").innerHTML = `${partial ? `<pre class="output">${esc(partial)}</pre>` : ""}
+    <p class="chat-error" role="alert">${esc(message)}</p>`;
+}
 function receive(event) {
+  const follow = nearBottom();
   if (terminalSeen) throw new Error("网关在结束后返回了额外事件。");
   if (
     !Number.isInteger(event.sequence) ||
@@ -569,6 +602,7 @@ function receive(event) {
     throw new Error("网关事件顺序无效，请重新发起请求。");
   }
   events.push(event);
+  workspace.activeRunId = event.request_id;
   $("#request-id").textContent = `REQUEST ID · ${event.request_id}`;
   $("#export").disabled = false;
   if (event.type === "stage") {
@@ -618,8 +652,13 @@ function receive(event) {
     completed = { status: "error" };
     stages[event.stage] = { status: "failed" };
     showError(event.data.message);
+    renderChatError(event.data.message);
   } else if (event.type !== "accepted") throw new Error("无法识别网关事件。");
+  $("#answer-model").textContent = execution?.model_name || selection?.selected_model?.name || "模型助手";
+  $("#answer-state").textContent = completed ? (statuses[completed.status] || completed.status)
+    : stages.execution?.status === "started" ? "正在回答" : "正在路由";
   render();
+  if (follow) scrollChat();
 }
 function showError(message) {
   $("#request-error").hidden = false;
@@ -628,7 +667,7 @@ function showError(message) {
 function setBusy(value) {
   busy = value;
   $$(
-    "#request-form input, #request-form textarea, #request-form select, #request-form button, #session-select, #new-session, #rename-session",
+    "#request-form input, #request-form textarea, #request-form select, #request-form button, #provider, #mode, #session-select, #new-session, #rename-session",
   ).forEach((el) => {
     el.disabled = value;
   });
@@ -637,7 +676,10 @@ function setBusy(value) {
   $("#logout").disabled = value;
 }
 async function start(executeTarget) {
-  if (busy || uploadBusy || !$("#request-form").reportValidity()) return;
+  if (busy || uploadBusy) return;
+  const invalid = $("#request-form").querySelector(":invalid");
+  if (invalid?.closest("dialog")) invalid.closest("dialog").showModal();
+  if (!$("#request-form").reportValidity()) return;
   const replay = $("#mode").value === "replay";
   const preferences = {
     cost_tier: $('input[name="tier"]:checked').value,
@@ -684,6 +726,16 @@ async function start(executeTarget) {
   };
   currentMode = body.mode;
   resetRun();
+  workspace.refreshConversation().catch((error) => workspace.notify(error.message));
+  $("#current-turn").hidden = false;
+  $("#current-user-text").textContent = body.task.text;
+  $("#current-user-media").innerHTML = mediaHTML(body.task.attachments);
+  $("#answer-model").textContent = "模型助手";
+  $("#answer-state").textContent = "正在理解任务";
+  $("#response").innerHTML = '<p class="typing-indicator"><i></i><i></i><i></i><span>正在为你选择模型…</span></p>';
+  updateWelcome();
+  scrollChat();
+  for (const dialog of document.querySelectorAll("#request-form dialog[open]")) dialog.close();
   setBusy(true);
   renderStages();
   startTime = performance.now();
@@ -733,12 +785,23 @@ async function start(executeTarget) {
     Object.values(stages).forEach((stage) => {
       if (stage.status === "started") stage.status = "failed";
     });
+    renderChatError($("#request-error").textContent);
+    $("#answer-state").textContent = statuses[completed.status] || "请求未完成";
   } finally {
     clearInterval(clockTimer);
     lastBrowserMs = performance.now() - startTime;
     $("#wall-clock").textContent =
       `${replay ? "回放结束" : "浏览器等待"} · ${(lastBrowserMs / 1000).toFixed(2)} s`;
     setBusy(false);
+    if (["executed", "selected"].includes(completed?.status)) {
+      $("#task").value = "";
+      $("#char-count").textContent = "0 / 1400";
+      $("#composer-template").textContent = "自由输入";
+      activeTemplateId = null;
+      mediaInputs = [];
+      renderMediaInputs();
+      resizeComposer();
+    }
     history.unshift({
       id: events[0]?.request_id || "未建立请求",
       mode: currentMode,
@@ -917,11 +980,18 @@ $("#task").addEventListener("input", () => {
   activeTemplateId = null;
   $("#template-rubric").textContent = "自由输入按实际内容分类，无需匹配场景模板。";
   $("#char-count").textContent = `${$("#task").value.length} / 1400`;
+  $("#composer-template").textContent = "自由输入";
 });
 $("#template-category").addEventListener("change", renderTemplates);
 $("#template-search").addEventListener("input", renderTemplates);
 $("#examples").addEventListener("click", (event) => {
   if (event.target.dataset.example) setExample(event.target.dataset.example);
+});
+document.addEventListener("gateway-session-change", () => {
+  resetRun();
+  mediaEpoch++;
+  mediaInputs = [];
+  renderMediaInputs();
 });
 $$("[data-tab]").forEach((button) =>
   button.addEventListener("click", () => {
@@ -946,6 +1016,7 @@ $("#export").addEventListener("click", () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 window.addEventListener("hashchange", setPage);
+initChatUI();
 render();
 renderHistory();
 api("/auth/me")

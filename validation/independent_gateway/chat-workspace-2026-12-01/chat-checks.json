@@ -1,0 +1,17 @@
+{
+  "fixture": "local private media upload; intercepted synthetic Agent responses",
+  "checks": [
+    "attachment picker, private upload, preview, filename and removal",
+    "settings hidden by default; hover and keyboard hints; Escape closes dialog",
+    "editable templates and free input",
+    "user and streamed answers without duplicate current history",
+    "session changes clear the current turn",
+    "interrupted stream keeps partial answer alongside the error",
+    "Agent progressive routing, model change and tool results",
+    "Agent keyboard submit, retained session and two visible turns",
+    "Agent history restores both previous turns",
+    "mobile Agent layout without horizontal overflow"
+  ],
+  "agent_fixture_submissions": 2,
+  "real_model_calls": 0
+}
