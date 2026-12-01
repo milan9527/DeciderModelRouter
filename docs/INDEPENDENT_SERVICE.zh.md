@@ -170,6 +170,21 @@ python -m scripts.manage_users disable alice
 
 CLI 的 `reset` 属于运维恢复操作，会重新启用账户。日常重置密码并保留禁用状态，可使用账户管理页面。
 
+## 本地验证
+
+在仓库根目录安装开发依赖并执行软件与浏览器检查：
+
+```bash
+uv sync --python 3.12 --extra dev --extra speech
+.venv/bin/python -m pytest -q
+# 浏览器验证额外需要 Playwright 和 Chromium
+uv pip install playwright
+.venv/bin/python -m playwright install chromium
+.venv/bin/python -m scripts.check_gateway_browser --output .deployment/browser-check
+```
+
+浏览器脚本使用合成服务，只验证交互与集成，不生成模型性能结论。真实AWS验证与原始结果见[独立服务验证](../validation/independent_gateway/README.zh.md)；本地启动步骤见[项目部署说明](../README.md#部署)。
+
 ## 直接 AWS 部署
 
 入口脚本只调用 AWS SDK，不创建 CloudFormation 栈。`resources.json` 是本次独立部署的恢复检查点，必须使用同一目录恢复中断的创建步骤；不要混用旧项目的 `.deployment/outputs.json`。

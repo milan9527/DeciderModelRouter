@@ -155,7 +155,7 @@ AgentCore首轮连接错误已从CloudWatch确认：[记录](posthoc-runtime-dia
 4. 在交付边界校验裸代码、JSON和字数；保留原始输出，分别测量修复后的成功率、成本与新增决策开销。
 5. 扩充当前强模型的固定对照、Agent整段成本质量对照及业务专家标注，验证动态切换的实际收益。
 
-本轮完成的是评测与诊断，未把上述方向宣称为已上线修复。沿用的LoRA训练、推理优化和恢复范围见[项目README](../../../README.md#当前微调与优化)；前一轮104项结果已归档到[历史文档](../../../docs/INDEPENDENT_GATEWAY_HISTORY.zh.md#2026-11-27正式线上104项与恢复发布)。
+本轮完成的是评测与诊断，未把上述方向宣称为已上线修复。沿用的LoRA训练见[训练说明](../anonymous-evidence-2026-11-26/training/README.zh.md)，推理优化和恢复范围见[历史记录](../../../docs/INDEPENDENT_GATEWAY_HISTORY.zh.md)；前一轮104项结果已归档到[历史文档](../../../docs/INDEPENDENT_GATEWAY_HISTORY.zh.md#2026-11-27正式线上104项与恢复发布)。
 
 ## 复现与证据
 
