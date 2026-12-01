@@ -1,0 +1,21 @@
+{
+  "case_id": "code-net_events",
+  "method": "isolated_functional_tests",
+  "status": "fail",
+  "content_status": "pass",
+  "functional_pass": true,
+  "bare_code_format": false,
+  "output_sha256": "f6809e608a3e06d969cb0b309909e372343120df11fa9fbc7f1695831406ca68",
+  "image": "sha256:4636f1baa9507c8aa57552637f1df27d8e632d316ca3e5b8364c858a637e5f12",
+  "variants": [
+    {
+      "status": "pass",
+      "result": {
+        "tests": 164,
+        "passed": 164,
+        "failures": []
+      },
+      "source_sha256": "c70e5d711d209eca410891c6e19f2a2a49fe5004f63e42635b530b1c3f6685ed"
+    }
+  ]
+}

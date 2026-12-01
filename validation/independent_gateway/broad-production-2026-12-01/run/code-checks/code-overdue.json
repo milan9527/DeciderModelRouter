@@ -1,0 +1,21 @@
+{
+  "case_id": "code-overdue",
+  "method": "isolated_functional_tests",
+  "status": "fail",
+  "content_status": "pass",
+  "functional_pass": true,
+  "bare_code_format": false,
+  "output_sha256": "6f007ccc50a482bc52dd861d28b580c72fadad0376bdd15da20e5999192dda72",
+  "image": "sha256:4636f1baa9507c8aa57552637f1df27d8e632d316ca3e5b8364c858a637e5f12",
+  "variants": [
+    {
+      "status": "pass",
+      "result": {
+        "tests": 167,
+        "passed": 167,
+        "failures": []
+      },
+      "source_sha256": "97bb5820bb7f7ff3afc0d2c643c360070e229d21586df0ac9b65d6c6077e8405"
+    }
+  ]
+}

@@ -83,7 +83,8 @@ class Evaluation:
                     "task": task, "provider": "liquid", "execute_target": True,
                     "client_request_id": str(uuid4()), "session_id": sid,
                     "session": {"use_history": bool(case.get("conversation_group")), "stickiness": False,
-                                "prompt_cache": True, "stream": True, "fallback": False},
+                                "prompt_cache": True, "stream": True, "fallback": False,
+                                **case.get("session", {})},
                 }
                 if "history" in case:
                     body["history"] = case["history"]

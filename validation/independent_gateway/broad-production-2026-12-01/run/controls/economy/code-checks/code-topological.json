@@ -1,0 +1,41 @@
+{
+  "case_id": "code-topological",
+  "method": "isolated_functional_tests",
+  "status": "fail",
+  "content_status": "fail",
+  "functional_pass": false,
+  "bare_code_format": false,
+  "output_sha256": "f451d1da9fed0246d4275cb49eb53040ad48f1da2487d87bca25bc052ce2876d",
+  "image": "sha256:4636f1baa9507c8aa57552637f1df27d8e632d316ca3e5b8364c858a637e5f12",
+  "variants": [
+    {
+      "status": "fail",
+      "result": {
+        "tests": 166,
+        "passed": 165,
+        "failures": [
+          {
+            "index": 4,
+            "input": [
+              [
+                "A"
+              ],
+              [
+                [
+                  "A",
+                  "X"
+                ]
+              ]
+            ],
+            "expected": null,
+            "expected_error": "ValueError",
+            "actual": "None",
+            "actual_error": "KeyError",
+            "input_unchanged": true
+          }
+        ]
+      },
+      "source_sha256": "9dc886e812aa5462059fd0e43570002bc56ab250f691127cf4027dddfabb1084"
+    }
+  ]
+}

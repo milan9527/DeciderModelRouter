@@ -1,0 +1,383 @@
+{
+  "case_id": "code-merge_windows",
+  "method": "isolated_functional_tests",
+  "status": "fail",
+  "content_status": "fail",
+  "functional_pass": false,
+  "bare_code_format": false,
+  "output_sha256": "9d13a8f71c3a20a262dba8abba0187680a30a8bd2df128b640b60b1d25ee2745",
+  "image": "sha256:4636f1baa9507c8aa57552637f1df27d8e632d316ca3e5b8364c858a637e5f12",
+  "variants": [
+    {
+      "status": "fail",
+      "result": {
+        "tests": 165,
+        "passed": 33,
+        "failures": [
+          {
+            "index": 0,
+            "input": [
+              []
+            ],
+            "expected": [],
+            "expected_error": null,
+            "actual": "None",
+            "actual_error": "IndexError",
+            "input_unchanged": true
+          },
+          {
+            "index": 1,
+            "input": [
+              [
+                [
+                  0,
+                  0
+                ]
+              ]
+            ],
+            "expected": [],
+            "expected_error": null,
+            "actual": "None",
+            "actual_error": "IndexError",
+            "input_unchanged": true
+          },
+          {
+            "index": 2,
+            "input": [
+              [
+                [
+                  0,
+                  2
+                ],
+                [
+                  2,
+                  4
+                ]
+              ]
+            ],
+            "expected": [
+              [
+                0,
+                4
+              ]
+            ],
+            "expected_error": null,
+            "actual": "[[(0, 4)]]",
+            "actual_error": null,
+            "input_unchanged": true
+          },
+          {
+            "index": 4,
+            "input": [
+              [
+                [
+                  5,
+                  8
+                ],
+                [
+                  -3,
+                  6
+                ],
+                [
+                  9,
+                  9
+                ]
+              ]
+            ],
+            "expected": [
+              [
+                -3,
+                8
+              ]
+            ],
+            "expected_error": null,
+            "actual": "[[(-3, 8)]]",
+            "actual_error": null,
+            "input_unchanged": true
+          },
+          {
+            "index": 6,
+            "input": [
+              [
+                [
+                  -11,
+                  -6
+                ],
+                [
+                  13,
+                  13
+                ],
+                [
+                  11,
+                  18
+                ],
+                [
+                  11,
+                  13
+                ],
+                [
+                  4,
+                  5
+                ],
+                [
+                  -6,
+                  -4
+                ],
+                [
+                  12,
+                  17
+                ]
+              ]
+            ],
+            "expected": [
+              [
+                -11,
+                -4
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                11,
+                18
+              ]
+            ],
+            "expected_error": null,
+            "actual": "[[(-11, -4), (4, 5), (11, 18)]]",
+            "actual_error": null,
+            "input_unchanged": true
+          },
+          {
+            "index": 7,
+            "input": [
+              [
+                [
+                  2,
+                  6
+                ],
+                [
+                  -3,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ],
+                [
+                  1,
+                  6
+                ],
+                [
+                  2,
+                  9
+                ],
+                [
+                  -15,
+                  -11
+                ],
+                [
+                  -6,
+                  -4
+                ],
+                [
+                  13,
+                  19
+                ],
+                [
+                  -14,
+                  -8
+                ],
+                [
+                  4,
+                  9
+                ],
+                [
+                  -10,
+                  -6
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  -11,
+                  -5
+                ],
+                [
+                  5,
+                  10
+                ],
+                [
+                  6,
+                  12
+                ],
+                [
+                  12,
+                  14
+                ],
+                [
+                  -9,
+                  -7
+                ],
+                [
+                  13,
+                  17
+                ],
+                [
+                  5,
+                  11
+                ]
+              ]
+            ],
+            "expected": [
+              [
+                -15,
+                -4
+              ],
+              [
+                -3,
+                19
+              ]
+            ],
+            "expected_error": null,
+            "actual": "[[(-15, -4), (-3, 19)]]",
+            "actual_error": null,
+            "input_unchanged": true
+          },
+          {
+            "index": 8,
+            "input": [
+              [
+                [
+                  12,
+                  15
+                ],
+                [
+                  13,
+                  15
+                ],
+                [
+                  2,
+                  6
+                ],
+                [
+                  14,
+                  21
+                ],
+                [
+                  -14,
+                  -11
+                ],
+                [
+                  -5,
+                  -4
+                ],
+                [
+                  4,
+                  5
+                ],
+                [
+                  1,
+                  6
+                ],
+                [
+                  1,
+                  4
+                ],
+                [
+                  -5,
+                  -4
+                ],
+                [
+                  -5,
+                  2
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  -1,
+                  2
+                ]
+              ]
+            ],
+            "expected": [
+              [
+                -14,
+                -11
+              ],
+              [
+                -5,
+                6
+              ],
+              [
+                12,
+                21
+              ]
+            ],
+            "expected_error": null,
+            "actual": "[[(-14, -11), (-5, 6), (12, 21)]]",
+            "actual_error": null,
+            "input_unchanged": true
+          },
+          {
+            "index": 9,
+            "input": [
+              [
+                [
+                  1,
+                  8
+                ],
+                [
+                  -9,
+                  -2
+                ],
+                [
+                  -8,
+                  -4
+                ],
+                [
+                  -12,
+                  -10
+                ],
+                [
+                  4,
+                  7
+                ],
+                [
+                  -12,
+                  -5
+                ],
+                [
+                  14,
+                  14
+                ],
+                [
+                  6,
+                  9
+                ]
+              ]
+            ],
+            "expected": [
+              [
+                -12,
+                -2
+              ],
+              [
+                1,
+                9
+              ]
+            ],
+            "expected_error": null,
+            "actual": "[[(-12, -2), (1, 9)]]",
+            "actual_error": null,
+            "input_unchanged": true
+          }
+        ]
+      },
+      "source_sha256": "34736fe8570e2f394d4d86740eeb3928aade2f6cf982934a63e08729464be760"
+    }
+  ]
+}

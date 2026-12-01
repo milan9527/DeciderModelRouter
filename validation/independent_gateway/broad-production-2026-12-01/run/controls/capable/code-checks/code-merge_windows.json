@@ -1,0 +1,21 @@
+{
+  "case_id": "code-merge_windows",
+  "method": "isolated_functional_tests",
+  "status": "fail",
+  "content_status": "pass",
+  "functional_pass": true,
+  "bare_code_format": false,
+  "output_sha256": "73c1cfe8f7c36f7e9d4b86073f52b06958305c966805d114dc71aee5a64b69bd",
+  "image": "sha256:4636f1baa9507c8aa57552637f1df27d8e632d316ca3e5b8364c858a637e5f12",
+  "variants": [
+    {
+      "status": "pass",
+      "result": {
+        "tests": 165,
+        "passed": 165,
+        "failures": []
+      },
+      "source_sha256": "ecc0be9ae36afd18004ae579c268f4fe7596779ede86117ed4128b2a53299806"
+    }
+  ]
+}

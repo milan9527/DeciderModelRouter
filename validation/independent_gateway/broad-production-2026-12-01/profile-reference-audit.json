@@ -1,0 +1,228 @@
+{
+  "reviewed_at": "2026-12-01T10:37:11.292133+00:00",
+  "method": "Posthoc reference-label audit; original frozen expectations and raw matching counts remain unchanged. No adjusted classifier accuracy is claimed.",
+  "mismatches": [
+    {
+      "case_id": "biz-retail-analysis",
+      "dimension": "workflow",
+      "expected": [
+        "general_text",
+        "reasoning"
+      ],
+      "actual": "customer_support",
+      "assessment": "ambiguous_or_overrestricted_reference",
+      "reason": "工作流存在客服/一般文本/推理重叠，冻结允许集未覆盖所有合理类别。"
+    },
+    {
+      "case_id": "biz-saas-rules",
+      "dimension": "workflow",
+      "expected": [
+        "general_text",
+        "reasoning"
+      ],
+      "actual": "customer_support",
+      "assessment": "ambiguous_or_overrestricted_reference",
+      "reason": "工作流存在客服/一般文本/推理重叠，冻结允许集未覆盖所有合理类别。"
+    },
+    {
+      "case_id": "biz-saas-rules",
+      "dimension": "languages",
+      "expected": [
+        "zh"
+      ],
+      "actual": "other",
+      "assessment": "ambiguous_or_overrestricted_reference",
+      "reason": "冻结参考沿用zh默认值；纯代码、JSON标识符或时间戳并不要求中文自然语言输出，参考标签不唯一或过严。"
+    },
+    {
+      "case_id": "biz-travel-rules",
+      "dimension": "workflow",
+      "expected": [
+        "general_text",
+        "reasoning"
+      ],
+      "actual": "customer_support",
+      "assessment": "ambiguous_or_overrestricted_reference",
+      "reason": "工作流存在客服/一般文本/推理重叠，冻结允许集未覆盖所有合理类别。"
+    },
+    {
+      "case_id": "biz-food-analysis",
+      "dimension": "workflow",
+      "expected": [
+        "general_text",
+        "reasoning"
+      ],
+      "actual": "customer_support",
+      "assessment": "ambiguous_or_overrestricted_reference",
+      "reason": "工作流存在客服/一般文本/推理重叠，冻结允许集未覆盖所有合理类别。"
+    },
+    {
+      "case_id": "biz-property-rules",
+      "dimension": "workflow",
+      "expected": [
+        "general_text",
+        "reasoning"
+      ],
+      "actual": "customer_support",
+      "assessment": "ambiguous_or_overrestricted_reference",
+      "reason": "工作流存在客服/一般文本/推理重叠，冻结允许集未覆盖所有合理类别。"
+    },
+    {
+      "case_id": "biz-research-rules",
+      "dimension": "languages",
+      "expected": [
+        "zh"
+      ],
+      "actual": "other",
+      "assessment": "ambiguous_or_overrestricted_reference",
+      "reason": "冻结参考沿用zh默认值；纯代码、JSON标识符或时间戳并不要求中文自然语言输出，参考标签不唯一或过严。"
+    },
+    {
+      "case_id": "gen-csv",
+      "dimension": "languages",
+      "expected": [
+        "zh"
+      ],
+      "actual": "other",
+      "assessment": "ambiguous_or_overrestricted_reference",
+      "reason": "冻结参考沿用zh默认值；纯代码、JSON标识符或时间戳并不要求中文自然语言输出，参考标签不唯一或过严。"
+    },
+    {
+      "case_id": "gen-stable-sort",
+      "dimension": "languages",
+      "expected": [
+        "zh"
+      ],
+      "actual": "other",
+      "assessment": "ambiguous_or_overrestricted_reference",
+      "reason": "冻结参考沿用zh默认值；纯代码、JSON标识符或时间戳并不要求中文自然语言输出，参考标签不唯一或过严。"
+    },
+    {
+      "case_id": "gen-utc",
+      "dimension": "languages",
+      "expected": [
+        "zh"
+      ],
+      "actual": "other",
+      "assessment": "ambiguous_or_overrestricted_reference",
+      "reason": "冻结参考沿用zh默认值；纯代码、JSON标识符或时间戳并不要求中文自然语言输出，参考标签不唯一或过严。"
+    },
+    {
+      "case_id": "gen-translate",
+      "dimension": "languages",
+      "expected": [
+        "en"
+      ],
+      "actual": "zh",
+      "assessment": "clear_profile_mismatch",
+      "reason": "明确要求英文译文，却识别为zh；最终回答仍正确输出英文。"
+    },
+    {
+      "case_id": "code-net_events",
+      "dimension": "languages",
+      "expected": [
+        "zh"
+      ],
+      "actual": "en",
+      "assessment": "ambiguous_or_overrestricted_reference",
+      "reason": "冻结参考沿用zh默认值；纯代码、JSON标识符或时间戳并不要求中文自然语言输出，参考标签不唯一或过严。"
+    },
+    {
+      "case_id": "code-merge_windows",
+      "dimension": "languages",
+      "expected": [
+        "zh"
+      ],
+      "actual": "en",
+      "assessment": "ambiguous_or_overrestricted_reference",
+      "reason": "冻结参考沿用zh默认值；纯代码、JSON标识符或时间戳并不要求中文自然语言输出，参考标签不唯一或过严。"
+    },
+    {
+      "case_id": "code-allocate",
+      "dimension": "languages",
+      "expected": [
+        "zh"
+      ],
+      "actual": "en",
+      "assessment": "ambiguous_or_overrestricted_reference",
+      "reason": "冻结参考沿用zh默认值；纯代码、JSON标识符或时间戳并不要求中文自然语言输出，参考标签不唯一或过严。"
+    },
+    {
+      "case_id": "code-invoice_total",
+      "dimension": "languages",
+      "expected": [
+        "zh"
+      ],
+      "actual": "en",
+      "assessment": "ambiguous_or_overrestricted_reference",
+      "reason": "冻结参考沿用zh默认值；纯代码、JSON标识符或时间戳并不要求中文自然语言输出，参考标签不唯一或过严。"
+    },
+    {
+      "case_id": "code-topological",
+      "dimension": "languages",
+      "expected": [
+        "zh"
+      ],
+      "actual": "en",
+      "assessment": "ambiguous_or_overrestricted_reference",
+      "reason": "冻结参考沿用zh默认值；纯代码、JSON标识符或时间戳并不要求中文自然语言输出，参考标签不唯一或过严。"
+    },
+    {
+      "case_id": "code-overdue",
+      "dimension": "languages",
+      "expected": [
+        "zh"
+      ],
+      "actual": "other",
+      "assessment": "ambiguous_or_overrestricted_reference",
+      "reason": "冻结参考沿用zh默认值；纯代码、JSON标识符或时间戳并不要求中文自然语言输出，参考标签不唯一或过严。"
+    },
+    {
+      "case_id": "code-weighted_mean",
+      "dimension": "languages",
+      "expected": [
+        "zh"
+      ],
+      "actual": "en",
+      "assessment": "ambiguous_or_overrestricted_reference",
+      "reason": "冻结参考沿用zh默认值；纯代码、JSON标识符或时间戳并不要求中文自然语言输出，参考标签不唯一或过严。"
+    },
+    {
+      "case_id": "code-balance_brackets",
+      "dimension": "languages",
+      "expected": [
+        "zh"
+      ],
+      "actual": "other",
+      "assessment": "ambiguous_or_overrestricted_reference",
+      "reason": "冻结参考沿用zh默认值；纯代码、JSON标识符或时间戳并不要求中文自然语言输出，参考标签不唯一或过严。"
+    },
+    {
+      "case_id": "multi-scope-2",
+      "dimension": "workflow",
+      "expected": [
+        "general_text",
+        "reasoning"
+      ],
+      "actual": "customer_support",
+      "assessment": "ambiguous_or_overrestricted_reference",
+      "reason": "工作流存在客服/一般文本/推理重叠，冻结允许集未覆盖所有合理类别。"
+    },
+    {
+      "case_id": "multi-scope-3",
+      "dimension": "workflow",
+      "expected": [
+        "general_text",
+        "reasoning"
+      ],
+      "actual": "customer_support",
+      "assessment": "ambiguous_or_overrestricted_reference",
+      "reason": "工作流存在客服/一般文本/推理重叠，冻结允许集未覆盖所有合理类别。"
+    }
+  ],
+  "limits": [
+    "Only four dimensions have reference sets; difficulty, stronger-model benefit and latency preference are not independently graded.",
+    "Matching a reference is not independent expert validation of correctness.",
+    "Clear translation mismatch is an observed example, not an exhaustive error count."
+  ]
+}

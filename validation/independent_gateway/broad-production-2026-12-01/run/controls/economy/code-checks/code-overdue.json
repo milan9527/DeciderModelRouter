@@ -1,0 +1,168 @@
+{
+  "case_id": "code-overdue",
+  "method": "isolated_functional_tests",
+  "status": "fail",
+  "content_status": "fail",
+  "functional_pass": false,
+  "bare_code_format": false,
+  "output_sha256": "b88c78937f3bc0b9fa446701eda2ca044d3f6be57daff5cc07fd3c26de0e971a",
+  "image": "sha256:4636f1baa9507c8aa57552637f1df27d8e632d316ca3e5b8364c858a637e5f12",
+  "variants": [
+    {
+      "status": "fail",
+      "result": {
+        "tests": 167,
+        "passed": 3,
+        "failures": [
+          {
+            "index": 0,
+            "input": [
+              14,
+              [
+                [
+                  2,
+                  5
+                ],
+                [
+                  4,
+                  7
+                ]
+              ],
+              10
+            ],
+            "expected": 0,
+            "expected_error": null,
+            "actual": "None",
+            "actual_error": "TypeError",
+            "input_unchanged": true
+          },
+          {
+            "index": 1,
+            "input": [
+              5,
+              [
+                [
+                  -8,
+                  50
+                ]
+              ],
+              0
+            ],
+            "expected": 0,
+            "expected_error": null,
+            "actual": "None",
+            "actual_error": "ValueError",
+            "input_unchanged": true
+          },
+          {
+            "index": 2,
+            "input": [
+              0,
+              [],
+              0
+            ],
+            "expected": 0,
+            "expected_error": null,
+            "actual": "None",
+            "actual_error": "ValueError",
+            "input_unchanged": true
+          },
+          {
+            "index": 6,
+            "input": [
+              5,
+              [
+                [
+                  2,
+                  2
+                ]
+              ],
+              0
+            ],
+            "expected": 5,
+            "expected_error": null,
+            "actual": "None",
+            "actual_error": "ValueError",
+            "input_unchanged": true
+          },
+          {
+            "index": 7,
+            "input": [
+              5,
+              [
+                [
+                  10,
+                  12
+                ],
+                [
+                  9,
+                  12
+                ]
+              ],
+              1
+            ],
+            "expected": 4,
+            "expected_error": null,
+            "actual": "None",
+            "actual_error": "ValueError",
+            "input_unchanged": true
+          },
+          {
+            "index": 8,
+            "input": [
+              10,
+              [
+                [
+                  9,
+                  11
+                ]
+              ],
+              14
+            ],
+            "expected": 0,
+            "expected_error": null,
+            "actual": "None",
+            "actual_error": "ValueError",
+            "input_unchanged": true
+          },
+          {
+            "index": 9,
+            "input": [
+              14,
+              [],
+              13
+            ],
+            "expected": 1,
+            "expected_error": null,
+            "actual": "None",
+            "actual_error": "ValueError",
+            "input_unchanged": true
+          },
+          {
+            "index": 10,
+            "input": [
+              19,
+              [
+                [
+                  1,
+                  5
+                ],
+                [
+                  5,
+                  13
+                ]
+              ],
+              8
+            ],
+            "expected": 0,
+            "expected_error": null,
+            "actual": "None",
+            "actual_error": "TypeError",
+            "input_unchanged": true
+          }
+        ]
+      },
+      "source_sha256": "b0f9f8fda8ad50d35f07d85716fc4c959229ff767142bae6622260ec74f2cc1b"
+    }
+  ]
+}

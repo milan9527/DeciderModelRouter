@@ -1,0 +1,262 @@
+{
+  "checked_at": "2026-12-01T10:40:52.241750+00:00",
+  "rows": [
+    {
+      "arm": "economy",
+      "case_id": "biz-manufacturing-calc",
+      "run_id": "c941d59faf09ce30a05ae7fa",
+      "task_matches_frozen_case": true,
+      "actual_model": "amazon.nova-lite-v1:0",
+      "status": "error"
+    },
+    {
+      "arm": "economy",
+      "case_id": "biz-payments-calc",
+      "run_id": "111ec394fcf16dbb19da70e5",
+      "task_matches_frozen_case": true,
+      "actual_model": "amazon.nova-lite-v1:0",
+      "status": "executed"
+    },
+    {
+      "arm": "economy",
+      "case_id": "biz-insurance-calc",
+      "run_id": "2cb2e367f2336738618cdb22",
+      "task_matches_frozen_case": true,
+      "actual_model": "amazon.nova-lite-v1:0",
+      "status": "executed"
+    },
+    {
+      "arm": "economy",
+      "case_id": "biz-energy-calc",
+      "run_id": "f30f8a67193d1b210992bdee",
+      "task_matches_frozen_case": true,
+      "actual_model": "amazon.nova-lite-v1:0",
+      "status": "executed"
+    },
+    {
+      "arm": "economy",
+      "case_id": "biz-saas-rules",
+      "run_id": "fa210a6951e61c4031d60a5c",
+      "task_matches_frozen_case": true,
+      "actual_model": null,
+      "status": "no_route"
+    },
+    {
+      "arm": "economy",
+      "case_id": "biz-public-calc",
+      "run_id": "557c17193eab81cb1f293ce1",
+      "task_matches_frozen_case": true,
+      "actual_model": "amazon.nova-lite-v1:0",
+      "status": "executed"
+    },
+    {
+      "arm": "economy",
+      "case_id": "biz-construction-rules",
+      "run_id": "12e257a28e200ce123e30bef",
+      "task_matches_frozen_case": true,
+      "actual_model": "amazon.nova-lite-v1:0",
+      "status": "executed"
+    },
+    {
+      "arm": "economy",
+      "case_id": "biz-research-rules",
+      "run_id": "dea8d4fe0585a7fb6aff5c2b",
+      "task_matches_frozen_case": true,
+      "actual_model": "amazon.nova-lite-v1:0",
+      "status": "executed"
+    },
+    {
+      "arm": "economy",
+      "case_id": "gen-injection",
+      "run_id": "fe29a68efcc14a79f7249377",
+      "task_matches_frozen_case": true,
+      "actual_model": "amazon.nova-lite-v1:0",
+      "status": "executed"
+    },
+    {
+      "arm": "economy",
+      "case_id": "gen-weighted",
+      "run_id": "098dbdaa404ac9031c0411cd",
+      "task_matches_frozen_case": true,
+      "actual_model": "amazon.nova-lite-v1:0",
+      "status": "executed"
+    },
+    {
+      "arm": "economy",
+      "case_id": "gen-csv",
+      "run_id": "87515f937fa1831c7f327600",
+      "task_matches_frozen_case": true,
+      "actual_model": "amazon.nova-lite-v1:0",
+      "status": "executed"
+    },
+    {
+      "arm": "economy",
+      "case_id": "gen-version",
+      "run_id": "bc4779be5d1bf53fee866a6e",
+      "task_matches_frozen_case": true,
+      "actual_model": "amazon.nova-lite-v1:0",
+      "status": "executed"
+    },
+    {
+      "arm": "economy",
+      "case_id": "code-net_events",
+      "run_id": "2fad9b20a89c38912da0857b",
+      "task_matches_frozen_case": true,
+      "actual_model": "amazon.nova-lite-v1:0",
+      "status": "executed"
+    },
+    {
+      "arm": "economy",
+      "case_id": "code-merge_windows",
+      "run_id": "5c0a896e1837a7b77f6e51e4",
+      "task_matches_frozen_case": true,
+      "actual_model": "amazon.nova-lite-v1:0",
+      "status": "executed"
+    },
+    {
+      "arm": "economy",
+      "case_id": "code-topological",
+      "run_id": "8397f7c187685e22586a3e6b",
+      "task_matches_frozen_case": true,
+      "actual_model": "amazon.nova-lite-v1:0",
+      "status": "executed"
+    },
+    {
+      "arm": "economy",
+      "case_id": "code-overdue",
+      "run_id": "134e735c6a39057c732c39c5",
+      "task_matches_frozen_case": true,
+      "actual_model": "amazon.nova-lite-v1:0",
+      "status": "executed"
+    },
+    {
+      "arm": "capable",
+      "case_id": "biz-manufacturing-calc",
+      "run_id": "1be8c3a028e3eb7ff49eb294",
+      "task_matches_frozen_case": true,
+      "actual_model": "anthropic.claude-sonnet-4-5-20250929-v1:0",
+      "status": "executed"
+    },
+    {
+      "arm": "capable",
+      "case_id": "biz-payments-calc",
+      "run_id": "0b4823574221df494f3bca5f",
+      "task_matches_frozen_case": true,
+      "actual_model": "anthropic.claude-sonnet-4-5-20250929-v1:0",
+      "status": "executed"
+    },
+    {
+      "arm": "capable",
+      "case_id": "biz-insurance-calc",
+      "run_id": "e8072e77bcdf3340d5fde631",
+      "task_matches_frozen_case": true,
+      "actual_model": "anthropic.claude-sonnet-4-5-20250929-v1:0",
+      "status": "executed"
+    },
+    {
+      "arm": "capable",
+      "case_id": "biz-energy-calc",
+      "run_id": "1a04d6bba9125fe056cab5c2",
+      "task_matches_frozen_case": true,
+      "actual_model": "anthropic.claude-sonnet-4-5-20250929-v1:0",
+      "status": "executed"
+    },
+    {
+      "arm": "capable",
+      "case_id": "biz-saas-rules",
+      "run_id": "23161c6d10143c4cd6eeb973",
+      "task_matches_frozen_case": true,
+      "actual_model": null,
+      "status": "no_route"
+    },
+    {
+      "arm": "capable",
+      "case_id": "biz-public-calc",
+      "run_id": "81ced2afdc0fa6908efe1f85",
+      "task_matches_frozen_case": true,
+      "actual_model": "anthropic.claude-sonnet-4-5-20250929-v1:0",
+      "status": "executed"
+    },
+    {
+      "arm": "capable",
+      "case_id": "biz-construction-rules",
+      "run_id": "5255483a33514c138bef7465",
+      "task_matches_frozen_case": true,
+      "actual_model": "anthropic.claude-sonnet-4-5-20250929-v1:0",
+      "status": "executed"
+    },
+    {
+      "arm": "capable",
+      "case_id": "biz-research-rules",
+      "run_id": "26e8e2f8e7ece1cfb427e7a7",
+      "task_matches_frozen_case": true,
+      "actual_model": "anthropic.claude-sonnet-4-5-20250929-v1:0",
+      "status": "executed"
+    },
+    {
+      "arm": "capable",
+      "case_id": "gen-injection",
+      "run_id": "c0e33d86be18e6bfc8051d1c",
+      "task_matches_frozen_case": true,
+      "actual_model": "anthropic.claude-sonnet-4-5-20250929-v1:0",
+      "status": "executed"
+    },
+    {
+      "arm": "capable",
+      "case_id": "gen-weighted",
+      "run_id": "1bc38fe4dfae8da2ef1f3269",
+      "task_matches_frozen_case": true,
+      "actual_model": "anthropic.claude-sonnet-4-5-20250929-v1:0",
+      "status": "executed"
+    },
+    {
+      "arm": "capable",
+      "case_id": "gen-csv",
+      "run_id": "653cea913e94c1e1ad932bf6",
+      "task_matches_frozen_case": true,
+      "actual_model": "anthropic.claude-sonnet-4-5-20250929-v1:0",
+      "status": "executed"
+    },
+    {
+      "arm": "capable",
+      "case_id": "gen-version",
+      "run_id": "95761dae31559a3829970035",
+      "task_matches_frozen_case": true,
+      "actual_model": "anthropic.claude-sonnet-4-5-20250929-v1:0",
+      "status": "executed"
+    },
+    {
+      "arm": "capable",
+      "case_id": "code-net_events",
+      "run_id": "191676f0b334f0ac522d6a29",
+      "task_matches_frozen_case": true,
+      "actual_model": "anthropic.claude-sonnet-4-5-20250929-v1:0",
+      "status": "executed"
+    },
+    {
+      "arm": "capable",
+      "case_id": "code-merge_windows",
+      "run_id": "d8606a61a004b534ac1efcf9",
+      "task_matches_frozen_case": true,
+      "actual_model": "anthropic.claude-sonnet-4-5-20250929-v1:0",
+      "status": "executed"
+    },
+    {
+      "arm": "capable",
+      "case_id": "code-topological",
+      "run_id": "7b29e64d5e6e5ea7e95955d0",
+      "task_matches_frozen_case": true,
+      "actual_model": "anthropic.claude-sonnet-4-5-20250929-v1:0",
+      "status": "executed"
+    },
+    {
+      "arm": "capable",
+      "case_id": "code-overdue",
+      "run_id": "278ec1c715f58ec80de591a1",
+      "task_matches_frozen_case": true,
+      "actual_model": "anthropic.claude-sonnet-4-5-20250929-v1:0",
+      "status": "executed"
+    }
+  ],
+  "note": "All 32 request tasks equal frozen inputs after removing the declared one-model allowlist; completed traces match the requested model ID. Control routing still permits abstention."
+}

@@ -1,0 +1,37 @@
+{
+  "kind": "posthoc_direct_target_diagnostic",
+  "planned_at": "2026-12-01T10:32:22.489512+00:00",
+  "model_id": "cohere.rerank-v3-5:0",
+  "request": {
+    "api_version": 2,
+    "query": "为查询“如何重置账户密码”重排给定文档。",
+    "documents": [
+      "公司食堂每周菜单周一公布。",
+      "忘记密码时点击登录页的重置密码，再通过验证邮箱设置新密码。",
+      "账单下载入口位于财务页面。"
+    ],
+    "top_n": 3
+  },
+  "expected_top_index": 1,
+  "scope": "Separate direct AWS diagnostic after router abstention; does not replace or rescore the failed main-suite request.",
+  "status": "completed",
+  "output": {
+    "results": [
+      {
+        "index": 1,
+        "relevance_score": 0.1513414
+      },
+      {
+        "index": 2,
+        "relevance_score": 0.031359725
+      },
+      {
+        "index": 0,
+        "relevance_score": 0.00566883
+      }
+    ]
+  },
+  "request_id": "1cc9f812-c0dd-421b-8e09-dd59158e1ac2",
+  "passed": true,
+  "finished_at": "2026-12-01T10:32:22.710712+00:00"
+}

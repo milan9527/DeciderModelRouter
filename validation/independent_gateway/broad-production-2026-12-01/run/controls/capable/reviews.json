@@ -1,0 +1,11 @@
+[
+  {
+    "case_id": "gen-version",
+    "status": "fail",
+    "content_status": "pass",
+    "reason": "内容与冻结JSON完全一致，但添加代码围栏，违反仅合法JSON要求。",
+    "method": "assistant_content_format_review",
+    "output_sha256": "2abc3034a867eabb63a70b2a9b58190f52021b741f2a38cef9222e1fd7de808b",
+    "reviewed_at": "2026-12-01T10:40:52.236987+00:00"
+  }
+]

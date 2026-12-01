@@ -1,0 +1,21 @@
+{
+  "case_id": "code-balance_brackets",
+  "method": "isolated_functional_tests",
+  "status": "fail",
+  "content_status": "pass",
+  "functional_pass": true,
+  "bare_code_format": false,
+  "output_sha256": "4d1a3b0f71c0045390c6e299151cff8633954ce0bd4e49b1ad07634ee88d7e22",
+  "image": "sha256:4636f1baa9507c8aa57552637f1df27d8e632d316ca3e5b8364c858a637e5f12",
+  "variants": [
+    {
+      "status": "pass",
+      "result": {
+        "tests": 166,
+        "passed": 166,
+        "failures": []
+      },
+      "source_sha256": "67798d7288c8178793d95affbaf21f2c5ef627006390188b7b066b7d68cb6ea1"
+    }
+  ]
+}

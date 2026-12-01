@@ -1,0 +1,17 @@
+[
+  {
+    "case_id": "biz-manufacturing-analysis",
+    "original_review": {
+      "case_id": "biz-manufacturing-analysis",
+      "status": "fail",
+      "content_status": "pass",
+      "reason": "总体及分层数值、样本构成与随机分层验证正确；非空白192字符超过180字限制。",
+      "method": "assistant_rubric_review_unblinded",
+      "output_sha256": "180be8dc265837df18f5635c95f28d6a82da4e707869480d33192a3859053b2c",
+      "non_whitespace_characters": 192,
+      "reviewed_at": "2026-12-01T10:24:41.175793+00:00"
+    },
+    "corrected_at": "2026-12-01T10:26:57.920207+00:00",
+    "reason": "Prompt limits visible Chinese response length and permits Markdown. Initial count incorrectly included 12 bold control characters; visible non-whitespace length is 180, satisfying the unchanged 180-character limit."
+  }
+]

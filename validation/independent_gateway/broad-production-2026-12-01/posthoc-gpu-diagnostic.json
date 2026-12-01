@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-12-01T10:35:58.147455+00:00",
+  "failed_run_id": "40f5691dc07c574634508251",
+  "failed_stage": "classification",
+  "public_error_code": 503,
+  "public_error": "GPU 决策服务调用失败，未切换模型。",
+  "instance_id": "i-01180cf02d12e6e31",
+  "command_id": "2ec9504f-2f97-41b4-a257-c2a7ad0b22e7",
+  "status": "Success",
+  "service_check_and_journal": "Tue Dec  1 10:35:26 UTC 2026\nactive\nactive\n-- No entries --\n",
+  "conclusion": "Liquid and gateway services active after failure; journal window has no entries and later inference succeeds. Underlying HTTP status/exception was not exposed by current error logging; root cause is unresolved, not proof of EC2 shutdown."
+}

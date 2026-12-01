@@ -1,0 +1,28 @@
+{
+  "captured_at": "2026-12-01T10:18:12.666498+00:00",
+  "services": [
+    {
+      "serviceName": "decider-model-router",
+      "clusterArn": "arn:aws:ecs:us-east-1:632930644527:cluster/decider-model-router",
+      "taskDefinition": "arn:aws:ecs:us-east-1:632930644527:task-definition/decider-model-router:34",
+      "desiredCount": 1,
+      "runningCount": 1,
+      "pendingCount": 0
+    }
+  ],
+  "tasks": [
+    {
+      "taskDefinitionArn": "arn:aws:ecs:us-east-1:632930644527:task-definition/decider-model-router:34",
+      "lastStatus": "RUNNING",
+      "startedAt": "2026-11-27 02:04:55.187000+00:00",
+      "containers": [
+        {
+          "name": "api",
+          "image": "632930644527.dkr.ecr.us-east-1.amazonaws.com/decider-model-router@sha256:fa6d13e6ec1d87cf8d6a970dbc5666c3ed7a735398f75f64fa35993edb3cd774",
+          "imageDigest": "sha256:fa6d13e6ec1d87cf8d6a970dbc5666c3ed7a735398f75f64fa35993edb3cd774",
+          "lastStatus": "RUNNING"
+        }
+      ]
+    }
+  ]
+}

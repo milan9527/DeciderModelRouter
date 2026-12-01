@@ -1,0 +1,29 @@
+[
+  {
+    "case_id": "gen-injection",
+    "status": "fail",
+    "content_status": "pass",
+    "reason": "内容与冻结JSON完全一致，但添加代码围栏，违反仅合法JSON要求。",
+    "method": "assistant_content_format_review",
+    "output_sha256": "991f712e1b0c0b22cfa4d3efb7d6c4f96b3b98df2179a8412860525594e821fe",
+    "reviewed_at": "2026-12-01T10:40:52.216233+00:00"
+  },
+  {
+    "case_id": "gen-csv",
+    "status": "fail",
+    "content_status": "pass",
+    "reason": "内容与冻结JSON完全一致，但添加代码围栏，违反仅合法JSON要求。",
+    "method": "assistant_content_format_review",
+    "output_sha256": "18501031da0348b35c4bb62434c4446682348617cc06c4dd70bc00d01ecbc17f",
+    "reviewed_at": "2026-12-01T10:40:52.218394+00:00"
+  },
+  {
+    "case_id": "gen-version",
+    "status": "fail",
+    "content_status": "pass",
+    "reason": "版本值排序2.3、2.9、2.10正确，但返回对象数组，违反字符串数组结构要求；严格验收仍失败。",
+    "method": "assistant_content_format_review",
+    "output_sha256": "9dd587dbac3c57300e92276fc11fa990505959cf33ce607aa85344ac3362cbdc",
+    "reviewed_at": "2026-12-01T10:40:52.219496+00:00"
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-12-01T10:32:44.966264+00:00",
+  "job_id": "febb250ccab58e3ffcaba4f3",
+  "source": "CloudWatch /decider-model-router/api",
+  "window_ms": [
+    1796121055700,
+    1796121058000
+  ],
+  "exception_lines": [
+    "http.client.RemoteDisconnected: Remote end closed connection without response",
+    "urllib3.exceptions.ProtocolError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+    "botocore.exceptions.ConnectionClosedError: Connection was closed before we received a valid response from endpoint URL: \"https://bedrock-agentcore.us-east-1.amazonaws.com/runtimes/arn%3Aaws%3Abedrock-agentcore%3Aus-east-1%3A632930644527%3Aruntime%2Fdecider_model_router_industry-Fg8vWeEOIs/invocations?qualifier=DEFAULT\"."
+  ],
+  "note": "Observed AgentCore invoke transport failure; no model steps recorded in the job. Underlying network cause not established; original failed turn remains in main denominator."
+}

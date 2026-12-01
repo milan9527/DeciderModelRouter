@@ -1,0 +1,21 @@
+{
+  "case_id": "code-invoice_total",
+  "method": "isolated_functional_tests",
+  "status": "fail",
+  "content_status": "pass",
+  "functional_pass": true,
+  "bare_code_format": false,
+  "output_sha256": "803ddd83111849d67938e542ad753eec9e2d1bf6bad9432fc43716fd469a339d",
+  "image": "sha256:4636f1baa9507c8aa57552637f1df27d8e632d316ca3e5b8364c858a637e5f12",
+  "variants": [
+    {
+      "status": "pass",
+      "result": {
+        "tests": 167,
+        "passed": 167,
+        "failures": []
+      },
+      "source_sha256": "4fa73ff12982a82acf66f5696536c25766babce4dc77be87d5150a7d85288a4e"
+    }
+  ]
+}
