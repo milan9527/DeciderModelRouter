@@ -1,0 +1,65 @@
+[
+  {
+    "name": "gateway.css",
+    "http": 200,
+    "sha256": "030cb1cedd2b44b620d0d72ba68a9f1e5cfe22da16186cb7fc4e91156f5bad67",
+    "expected": "030cb1cedd2b44b620d0d72ba68a9f1e5cfe22da16186cb7fc4e91156f5bad67",
+    "matches": true
+  },
+  {
+    "name": "chat.css",
+    "http": 200,
+    "sha256": "00ac3d576231d32545c9c1cfb99b02d74abbd6f12db22eb3b555a7b424cc215c",
+    "expected": "00ac3d576231d32545c9c1cfb99b02d74abbd6f12db22eb3b555a7b424cc215c",
+    "matches": true
+  },
+  {
+    "name": "decision-details.js",
+    "http": 200,
+    "sha256": "103a09acd11dc639ee768e5ab7e6b3a8012f58a3dec9f67a362721fe14b3f43f",
+    "expected": "103a09acd11dc639ee768e5ab7e6b3a8012f58a3dec9f67a362721fe14b3f43f",
+    "matches": true
+  },
+  {
+    "name": "chat-ui.js",
+    "http": 200,
+    "sha256": "c2657ac887a7d5f093487ca77db2b2a8a99966f39099db7c45f5cf25261a1b94",
+    "expected": "c2657ac887a7d5f093487ca77db2b2a8a99966f39099db7c45f5cf25261a1b94",
+    "matches": true
+  },
+  {
+    "name": "workspace.js",
+    "http": 200,
+    "sha256": "7a48f71552ac58cf73a40bbdd3a334a0ceb1e3cb13be2f11a89fc99afad5ba1f",
+    "expected": "7a48f71552ac58cf73a40bbdd3a334a0ceb1e3cb13be2f11a89fc99afad5ba1f",
+    "matches": true
+  },
+  {
+    "name": "agents.js",
+    "http": 200,
+    "sha256": "3f3288b6cb45a162a722d8374a6a0fc2a090df3217ec83fb2d2025f0a92d4d1b",
+    "expected": "3f3288b6cb45a162a722d8374a6a0fc2a090df3217ec83fb2d2025f0a92d4d1b",
+    "matches": true
+  },
+  {
+    "name": "gateway.js",
+    "http": 200,
+    "sha256": "b2be7508c4595c74088e406e59efe41ceb6a006fad24df7aa7182056df848f9a",
+    "expected": "b2be7508c4595c74088e406e59efe41ceb6a006fad24df7aa7182056df848f9a",
+    "matches": true
+  },
+  {
+    "name": "mark.svg",
+    "http": 200,
+    "sha256": "1ecc2ff69710c3838d08e30aac005319db0e25d3bd40584c297410e438b005bb",
+    "expected": "1ecc2ff69710c3838d08e30aac005319db0e25d3bd40584c297410e438b005bb",
+    "matches": true
+  },
+  {
+    "name": "index.html",
+    "http": 200,
+    "sha256": "0a3e79c7190f74d7c25193ec7fc11b02b9121c68b19d2a911487c3587b4abe99",
+    "expected": "0a3e79c7190f74d7c25193ec7fc11b02b9121c68b19d2a911487c3587b4abe99",
+    "matches": true
+  }
+]

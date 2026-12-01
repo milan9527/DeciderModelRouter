@@ -1,0 +1,11 @@
+{
+  "task_definition": "arn:aws:ecs:us-east-1:632930644527:task-definition/decider-model-router:36",
+  "running": 1,
+  "desired": 1,
+  "pending": 0,
+  "images": [
+    "632930644527.dkr.ecr.us-east-1.amazonaws.com/decider-model-router@sha256:99e938fe749359158bb220fecdcd854617f2096bd62f39ac0678d9f369b64dfe"
+  ],
+  "source_commit": "697ec5a21556c4ebfdb53f900e5cc7b023171873",
+  "deployment_changed_by_this_audit": false
+}

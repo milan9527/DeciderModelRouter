@@ -1,0 +1,19 @@
+{
+  "source_commit": "697ec5a21556c4ebfdb53f900e5cc7b023171873",
+  "fresh_targeted_tests": 126,
+  "passed": 126,
+  "seconds": 12.3,
+  "files": [
+    "test_bedrock_transport.py",
+    "test_gateway_recovery.py",
+    "test_gateway_agents.py",
+    "test_gateway_conversation.py",
+    "test_gateway_effects.py",
+    "test_gateway_media.py"
+  ],
+  "prior_full_suite": {
+    "passed": 736,
+    "report": "../tls-recovery-2026-12-01/README.zh.md"
+  },
+  "note": "No application code changes in this audit; no new production deployment."
+}

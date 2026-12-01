@@ -1,0 +1,1934 @@
+{
+  "scope": "Decision model stages only; no target generation, route total, or client total.",
+  "method": "Nearest rank; add assessment+selection per request before percentiles. Mixed functional cases, not a load or model comparison benchmark. Includes abstentions. Supplement overlapped some Agent work.",
+  "cohorts": {
+    "liquid_ordinary_and_media": {
+      "n": 20,
+      "decision_ms": {
+        "n": 20,
+        "p50": 176.607,
+        "p95": 657.01
+      },
+      "service_ms": {
+        "n": 20,
+        "p50": 163.686,
+        "p95": 634.572
+      }
+    },
+    "liquid_default_text": {
+      "n": 8,
+      "decision_ms": {
+        "n": 8,
+        "p50": 652.52,
+        "p95": 740.823
+      },
+      "service_ms": {
+        "n": 8,
+        "p50": 634.179,
+        "p95": 722.59
+      }
+    },
+    "liquid_media": {
+      "n": 7,
+      "decision_ms": {
+        "n": 7,
+        "p50": 148.567,
+        "p95": 498.226
+      },
+      "service_ms": {
+        "n": 7,
+        "p50": 136.067,
+        "p95": 483.508
+      }
+    },
+    "liquid_restricted_abstention": {
+      "n": 5,
+      "decision_ms": {
+        "n": 5,
+        "p50": 141.736,
+        "p95": 243.711
+      },
+      "service_ms": {
+        "n": 5,
+        "p50": 128.77,
+        "p95": 231.084
+      }
+    },
+    "liquid_agent_steps": {
+      "n": 25,
+      "decision_ms": {
+        "n": 25,
+        "p50": 653.399,
+        "p95": 782.595
+      },
+      "service_ms": {
+        "n": 25,
+        "p50": 636.726,
+        "p95": 700.883
+      }
+    },
+    "decider": {
+      "n": 1,
+      "decision_ms": {
+        "n": 1,
+        "p50": 199.178,
+        "p95": 199.178
+      },
+      "service_ms": {
+        "n": 1,
+        "p50": 191.23,
+        "p95": 191.23
+      }
+    },
+    "h2o": {
+      "n": 3,
+      "decision_ms": {
+        "n": 3,
+        "p50": 1635.01,
+        "p95": 2668.22
+      },
+      "service_ms": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      }
+    }
+  },
+  "two_stage": [
+    {
+      "case": "cache-first",
+      "phase": "live-verified",
+      "id": "ea2a392e8705923412edee27",
+      "provider": "liquid",
+      "assessment_ms": 171.82,
+      "selection_ms": 71.891,
+      "decision_ms": 243.711,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.039,
+            "upstream_ms": 171.564,
+            "validation_ms": 0.216,
+            "service_reported_ms": 165.4643960064277,
+            "backend_total_ms": 171.82,
+            "forward_passes": 1
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.049,
+            "upstream_ms": 71.274,
+            "validation_ms": 0.098,
+            "service_reported_ms": 65.62005501473323,
+            "backend_total_ms": 71.422,
+            "forward_passes": 1
+          }
+        }
+      ],
+      "service_ms": 231.08445102116093
+    },
+    {
+      "case": "cache-followup",
+      "phase": "live-verified",
+      "id": "14d9fdb4c02964cc95529e2d",
+      "provider": "liquid",
+      "assessment_ms": 106.145,
+      "selection_ms": 34.29,
+      "decision_ms": 140.435,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.04,
+            "upstream_ms": 105.894,
+            "validation_ms": 0.209,
+            "service_reported_ms": 99.87388201989233,
+            "backend_total_ms": 106.145,
+            "forward_passes": 1
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.048,
+            "upstream_ms": 33.827,
+            "validation_ms": 0.12,
+            "service_reported_ms": 28.169031982542947,
+            "backend_total_ms": 33.996,
+            "forward_passes": 1
+          }
+        }
+      ],
+      "service_ms": 128.04291400243528
+    },
+    {
+      "case": "effect",
+      "phase": "live-verified",
+      "id": "ebce45fe4d919896e460dc82",
+      "provider": "liquid",
+      "assessment_ms": null,
+      "selection_ms": null,
+      "decision_ms": 655.426,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.045,
+            "upstream_ms": 106.289,
+            "validation_ms": 0.185,
+            "service_reported_ms": 99.99134199460968,
+            "backend_total_ms": 106.52,
+            "forward_passes": 1
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.035,
+            "upstream_ms": 528.465,
+            "validation_ms": 0.233,
+            "service_reported_ms": 521.951625996735,
+            "backend_total_ms": 528.733,
+            "forward_passes": 1
+          }
+        }
+      ],
+      "service_ms": 621.9429679913446
+    },
+    {
+      "case": "media-audio",
+      "phase": "live-verified",
+      "id": "8bd72aaa369c2fcccbb138ba",
+      "provider": "liquid",
+      "assessment_ms": 106.574,
+      "selection_ms": 41.993,
+      "decision_ms": 148.567,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.038,
+            "upstream_ms": 106.348,
+            "validation_ms": 0.187,
+            "service_reported_ms": 100.0029050046578,
+            "backend_total_ms": 106.574,
+            "forward_passes": 1
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.068,
+            "upstream_ms": 41.508,
+            "validation_ms": 0.098,
+            "service_reported_ms": 36.063800973352045,
+            "backend_total_ms": 41.674,
+            "forward_passes": 1
+          }
+        }
+      ],
+      "service_ms": 136.06670597800985
+    },
+    {
+      "case": "media-embedding",
+      "phase": "live-verified",
+      "id": "4a67ee1c5786f3d43dc345a6",
+      "provider": "liquid",
+      "assessment_ms": 106.914,
+      "selection_ms": 69.693,
+      "decision_ms": 176.607,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.039,
+            "upstream_ms": 106.677,
+            "validation_ms": 0.197,
+            "service_reported_ms": 99.8905900050886,
+            "backend_total_ms": 106.914,
+            "forward_passes": 1
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.048,
+            "upstream_ms": 69.101,
+            "validation_ms": 0.11,
+            "service_reported_ms": 63.79516399465501,
+            "backend_total_ms": 69.26,
+            "forward_passes": 1
+          }
+        }
+      ],
+      "service_ms": 163.6857539997436
+    },
+    {
+      "case": "media-image-edit",
+      "phase": "live-verified",
+      "id": "7c3c59e01ec4750b32f2d5cb",
+      "provider": "liquid",
+      "assessment_ms": 106.117,
+      "selection_ms": 33.077,
+      "decision_ms": 139.194,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.038,
+            "upstream_ms": 105.902,
+            "validation_ms": 0.176,
+            "service_reported_ms": 100.03376301028766,
+            "backend_total_ms": 106.117,
+            "forward_passes": 1
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.048,
+            "upstream_ms": 32.608,
+            "validation_ms": 0.101,
+            "service_reported_ms": 26.889970002230257,
+            "backend_total_ms": 32.758,
+            "forward_passes": 1
+          }
+        }
+      ],
+      "service_ms": 126.92373301251791
+    },
+    {
+      "case": "media-rerank",
+      "phase": "live-verified",
+      "id": "eacc68b606ff6344a51d93d9",
+      "provider": "liquid",
+      "assessment_ms": 106.125,
+      "selection_ms": 33.105,
+      "decision_ms": 139.23,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.036,
+            "upstream_ms": 105.886,
+            "validation_ms": 0.203,
+            "service_reported_ms": 99.84980899025686,
+            "backend_total_ms": 106.125,
+            "forward_passes": 1
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.048,
+            "upstream_ms": 32.651,
+            "validation_ms": 0.097,
+            "service_reported_ms": 27.388900984078646,
+            "backend_total_ms": 32.797,
+            "forward_passes": 1
+          }
+        }
+      ],
+      "service_ms": 127.2387099743355
+    },
+    {
+      "case": "media-speech",
+      "phase": "live-verified",
+      "id": "29215db4f931b6bdbbb63a85",
+      "provider": "liquid",
+      "assessment_ms": 106.796,
+      "selection_ms": 34.816,
+      "decision_ms": 141.612,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.036,
+            "upstream_ms": 106.583,
+            "validation_ms": 0.176,
+            "service_reported_ms": 100.38589101168327,
+            "backend_total_ms": 106.796,
+            "forward_passes": 1
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.043,
+            "upstream_ms": 34.365,
+            "validation_ms": 0.104,
+            "service_reported_ms": 28.781344008166343,
+            "backend_total_ms": 34.514,
+            "forward_passes": 1
+          }
+        }
+      ],
+      "service_ms": 129.1672350198496
+    },
+    {
+      "case": "media-video",
+      "phase": "live-verified",
+      "id": "447cbd76eac73aebbcb126cd",
+      "provider": "liquid",
+      "assessment_ms": 106.56,
+      "selection_ms": 58.041,
+      "decision_ms": 164.601,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.036,
+            "upstream_ms": 106.337,
+            "validation_ms": 0.185,
+            "service_reported_ms": 100.35201400751248,
+            "backend_total_ms": 106.56,
+            "forward_passes": 1
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.051,
+            "upstream_ms": 57.512,
+            "validation_ms": 0.106,
+            "service_reported_ms": 52.00158999650739,
+            "backend_total_ms": 57.671,
+            "forward_passes": 1
+          }
+        }
+      ],
+      "service_ms": 152.35360400401987
+    },
+    {
+      "case": "media-vision",
+      "phase": "live-verified",
+      "id": "e7ce703e72abda4015ddb886",
+      "provider": "liquid",
+      "assessment_ms": 106.384,
+      "selection_ms": 391.842,
+      "decision_ms": 498.226,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.033,
+            "upstream_ms": 106.175,
+            "validation_ms": 0.174,
+            "service_reported_ms": 100.22560998913832,
+            "backend_total_ms": 106.384,
+            "forward_passes": 1
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.044,
+            "upstream_ms": 389.892,
+            "validation_ms": 0.186,
+            "service_reported_ms": 383.28237101086415,
+            "backend_total_ms": 390.123,
+            "forward_passes": 1
+          }
+        }
+      ],
+      "service_ms": 483.5079810000025
+    },
+    {
+      "case": "memory-first",
+      "phase": "live-verified",
+      "id": "e02f7bea75229836fe0e861c",
+      "provider": "liquid",
+      "assessment_ms": 107.254,
+      "selection_ms": 34.864,
+      "decision_ms": 142.118,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.037,
+            "upstream_ms": 107.012,
+            "validation_ms": 0.205,
+            "service_reported_ms": 100.81549399183132,
+            "backend_total_ms": 107.254,
+            "forward_passes": 1
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.047,
+            "upstream_ms": 34.397,
+            "validation_ms": 0.098,
+            "service_reported_ms": 28.889014007290825,
+            "backend_total_ms": 34.543,
+            "forward_passes": 1
+          }
+        }
+      ],
+      "service_ms": 129.70450799912214
+    },
+    {
+      "case": "memory-followup",
+      "phase": "live-verified",
+      "id": "a87af1b269e844aa8e992651",
+      "provider": "liquid",
+      "assessment_ms": 107.326,
+      "selection_ms": 34.41,
+      "decision_ms": 141.736,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.08,
+            "upstream_ms": 107.064,
+            "validation_ms": 0.181,
+            "service_reported_ms": 100.16761999577284,
+            "backend_total_ms": 107.326,
+            "forward_passes": 1
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.043,
+            "upstream_ms": 33.974,
+            "validation_ms": 0.095,
+            "service_reported_ms": 28.602222999325022,
+            "backend_total_ms": 34.113,
+            "forward_passes": 1
+          }
+        }
+      ],
+      "service_ms": 128.76984299509786
+    },
+    {
+      "case": "new-session",
+      "phase": "live-verified",
+      "id": "814b707e0de2a6574e76b5fb",
+      "provider": "liquid",
+      "assessment_ms": 106.938,
+      "selection_ms": 33.971,
+      "decision_ms": 140.909,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.043,
+            "upstream_ms": 106.712,
+            "validation_ms": 0.182,
+            "service_reported_ms": 99.99696500017308,
+            "backend_total_ms": 106.938,
+            "forward_passes": 1
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.048,
+            "upstream_ms": 33.529,
+            "validation_ms": 0.096,
+            "service_reported_ms": 28.19367198389955,
+            "backend_total_ms": 33.674,
+            "forward_passes": 1
+          }
+        }
+      ],
+      "service_ms": 128.19063698407263
+    },
+    {
+      "case": "route-decider",
+      "phase": "live-verified",
+      "id": "f246874a430e86d05f2a065a",
+      "provider": "decider",
+      "assessment_ms": 144.177,
+      "selection_ms": 55.001,
+      "decision_ms": 199.178,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.038,
+            "upstream_ms": 143.994,
+            "validation_ms": 0.143,
+            "service_reported_ms": 140.17,
+            "backend_total_ms": 144.177,
+            "forward_passes": null
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.044,
+            "upstream_ms": 54.527,
+            "validation_ms": 0.068,
+            "service_reported_ms": 51.06,
+            "backend_total_ms": 54.639,
+            "forward_passes": null
+          }
+        }
+      ],
+      "service_ms": 191.23
+    },
+    {
+      "case": "route-h2o",
+      "phase": "live-verified",
+      "id": "241af13e5be898c8235646e1",
+      "provider": "h2o",
+      "assessment_ms": 344.623,
+      "selection_ms": 2323.597,
+      "decision_ms": 2668.22,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.037,
+            "upstream_ms": 344.412,
+            "validation_ms": 0.173,
+            "service_reported_ms": null,
+            "backend_total_ms": 344.623,
+            "forward_passes": null
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.057,
+            "upstream_ms": 2319.031,
+            "validation_ms": 0.216,
+            "service_reported_ms": null,
+            "backend_total_ms": 2319.305,
+            "forward_passes": null
+          }
+        }
+      ],
+      "service_ms": null
+    },
+    {
+      "case": "route-liquid",
+      "phase": "live-verified",
+      "id": "eb37c3afdabff6fafa51533e",
+      "provider": "liquid",
+      "assessment_ms": 107.975,
+      "selection_ms": 544.545,
+      "decision_ms": 652.52,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.036,
+            "upstream_ms": 107.755,
+            "validation_ms": 0.183,
+            "service_reported_ms": 101.15429098368622,
+            "backend_total_ms": 107.975,
+            "forward_passes": 1
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.046,
+            "upstream_ms": 540.304,
+            "validation_ms": 0.232,
+            "service_reported_ms": 533.3210840180982,
+            "backend_total_ms": 540.583,
+            "forward_passes": 1
+          }
+        }
+      ],
+      "service_ms": 634.4753750017844
+    },
+    {
+      "case": "text-nonstream",
+      "phase": "live-verified",
+      "id": "9a17c5c341f353995f4d4b17",
+      "provider": "liquid",
+      "assessment_ms": 106.927,
+      "selection_ms": 633.896,
+      "decision_ms": 740.823,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.035,
+            "upstream_ms": 106.714,
+            "validation_ms": 0.177,
+            "service_reported_ms": 100.61866001342423,
+            "backend_total_ms": 106.927,
+            "forward_passes": 1
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.05,
+            "upstream_ms": 629.828,
+            "validation_ms": 0.239,
+            "service_reported_ms": 621.9711439916864,
+            "backend_total_ms": 630.118,
+            "forward_passes": 1
+          }
+        }
+      ],
+      "service_ms": 722.5898040051106
+    },
+    {
+      "case": "text-streaming",
+      "phase": "live-verified",
+      "id": "68b20584b18ef2d5e55e3ee3",
+      "provider": "liquid",
+      "assessment_ms": 107.1,
+      "selection_ms": 545.094,
+      "decision_ms": 652.194,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.037,
+            "upstream_ms": 106.81,
+            "validation_ms": 0.252,
+            "service_reported_ms": 100.26693198597059,
+            "backend_total_ms": 107.1,
+            "forward_passes": 1
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.046,
+            "upstream_ms": 540.46,
+            "validation_ms": 0.37,
+            "service_reported_ms": 533.368351025274,
+            "backend_total_ms": 540.876,
+            "forward_passes": 1
+          }
+        }
+      ],
+      "service_ms": 633.6352830112446
+    },
+    {
+      "case": "cache-first",
+      "phase": "supplement",
+      "id": "cf200f4f600984191c93b500",
+      "provider": "h2o",
+      "assessment_ms": 1155.522,
+      "selection_ms": 225.144,
+      "decision_ms": 1380.666,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.033,
+            "upstream_ms": 1155.33,
+            "validation_ms": 0.158,
+            "service_reported_ms": null,
+            "backend_total_ms": 1155.522,
+            "forward_passes": null
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.047,
+            "upstream_ms": 224.549,
+            "validation_ms": 0.082,
+            "service_reported_ms": null,
+            "backend_total_ms": 224.68,
+            "forward_passes": null
+          }
+        }
+      ],
+      "service_ms": null
+    },
+    {
+      "case": "cache-followup",
+      "phase": "supplement",
+      "id": "0c1d3b3e02f0b2d886d67051",
+      "provider": "h2o",
+      "assessment_ms": 1410.768,
+      "selection_ms": 224.242,
+      "decision_ms": 1635.01,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.037,
+            "upstream_ms": 1410.561,
+            "validation_ms": 0.17,
+            "service_reported_ms": null,
+            "backend_total_ms": 1410.768,
+            "forward_passes": null
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.047,
+            "upstream_ms": 223.634,
+            "validation_ms": 0.078,
+            "service_reported_ms": null,
+            "backend_total_ms": 223.76,
+            "forward_passes": null
+          }
+        }
+      ],
+      "service_ms": null
+    },
+    {
+      "case": "effect",
+      "phase": "supplement",
+      "id": "38d73929e98cdb6821c1a02a",
+      "provider": "liquid",
+      "assessment_ms": null,
+      "selection_ms": null,
+      "decision_ms": 657.01,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.038,
+            "upstream_ms": 106.959,
+            "validation_ms": 0.216,
+            "service_reported_ms": 100.56629401515238,
+            "backend_total_ms": 107.214,
+            "forward_passes": 1
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.043,
+            "upstream_ms": 529.25,
+            "validation_ms": 0.24,
+            "service_reported_ms": 521.5128000127152,
+            "backend_total_ms": 529.535,
+            "forward_passes": 1
+          }
+        }
+      ],
+      "service_ms": 622.0790940278675
+    },
+    {
+      "case": "memory-first",
+      "phase": "supplement",
+      "id": "656c83c84c39b0a194c259d5",
+      "provider": "liquid",
+      "assessment_ms": 110.792,
+      "selection_ms": 544.854,
+      "decision_ms": 655.646,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.04,
+            "upstream_ms": 110.542,
+            "validation_ms": 0.209,
+            "service_reported_ms": 101.06607200577855,
+            "backend_total_ms": 110.792,
+            "forward_passes": 1
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.057,
+            "upstream_ms": 540.077,
+            "validation_ms": 0.238,
+            "service_reported_ms": 533.1132019928191,
+            "backend_total_ms": 540.373,
+            "forward_passes": 1
+          }
+        }
+      ],
+      "service_ms": 634.1792739985976
+    },
+    {
+      "case": "memory-followup",
+      "phase": "supplement",
+      "id": "400fa5bedd13ece7c3a55996",
+      "provider": "liquid",
+      "assessment_ms": 110.589,
+      "selection_ms": 541.551,
+      "decision_ms": 652.14,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.034,
+            "upstream_ms": 110.381,
+            "validation_ms": 0.172,
+            "service_reported_ms": 104.65387601288967,
+            "backend_total_ms": 110.589,
+            "forward_passes": 1
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.052,
+            "upstream_ms": 537.268,
+            "validation_ms": 0.23,
+            "service_reported_ms": 529.9181889859028,
+            "backend_total_ms": 537.551,
+            "forward_passes": 1
+          }
+        }
+      ],
+      "service_ms": 634.5720649987925
+    },
+    {
+      "case": "new-session",
+      "phase": "supplement",
+      "id": "4bf6e6559330054064457f9c",
+      "provider": "liquid",
+      "assessment_ms": 107.813,
+      "selection_ms": 544.475,
+      "decision_ms": 652.288,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.037,
+            "upstream_ms": 107.599,
+            "validation_ms": 0.176,
+            "service_reported_ms": 100.79024898004718,
+            "backend_total_ms": 107.813,
+            "forward_passes": 1
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.05,
+            "upstream_ms": 540.404,
+            "validation_ms": 0.226,
+            "service_reported_ms": 533.6419069790281,
+            "backend_total_ms": 540.681,
+            "forward_passes": 1
+          }
+        }
+      ],
+      "service_ms": 634.4321559590753
+    },
+    {
+      "case": "agent-education",
+      "phase": "agent",
+      "id": "e5eb551ff9f434293e37b33c",
+      "provider": "liquid",
+      "assessment_ms": 188.087,
+      "selection_ms": 382.184,
+      "decision_ms": 570.271,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.039,
+            "upstream_ms": 187.856,
+            "validation_ms": 0.191,
+            "service_reported_ms": 179.18096302310005,
+            "backend_total_ms": 188.087,
+            "forward_passes": 1
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.048,
+            "upstream_ms": 379.585,
+            "validation_ms": 0.193,
+            "service_reported_ms": 373.2695640064776,
+            "backend_total_ms": 379.827,
+            "forward_passes": 1
+          }
+        }
+      ],
+      "service_ms": 552.4505270295776
+    },
+    {
+      "case": "agent-education",
+      "phase": "agent",
+      "id": "2d78b2c4db963ed489caef25",
+      "provider": "liquid",
+      "assessment_ms": 225.006,
+      "selection_ms": 428.543,
+      "decision_ms": 653.549,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.038,
+            "upstream_ms": 224.789,
+            "validation_ms": 0.178,
+            "service_reported_ms": 218.4824429859873,
+            "backend_total_ms": 225.006,
+            "forward_passes": 1
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.049,
+            "upstream_ms": 425.42,
+            "validation_ms": 0.234,
+            "service_reported_ms": 419.12781601422466,
+            "backend_total_ms": 425.704,
+            "forward_passes": 1
+          }
+        }
+      ],
+      "service_ms": 637.610259000212
+    },
+    {
+      "case": "agent-energy",
+      "phase": "agent",
+      "id": "4840686bb0b215736cac8bac",
+      "provider": "liquid",
+      "assessment_ms": 188.306,
+      "selection_ms": 380.475,
+      "decision_ms": 568.781,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.037,
+            "upstream_ms": 188.084,
+            "validation_ms": 0.184,
+            "service_reported_ms": 179.827367013786,
+            "backend_total_ms": 188.306,
+            "forward_passes": 1
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.049,
+            "upstream_ms": 377.844,
+            "validation_ms": 0.189,
+            "service_reported_ms": 371.5010989981238,
+            "backend_total_ms": 378.082,
+            "forward_passes": 1
+          }
+        }
+      ],
+      "service_ms": 551.3284660119098
+    },
+    {
+      "case": "agent-energy",
+      "phase": "agent",
+      "id": "608aef77dc30a5855508d682",
+      "provider": "liquid",
+      "assessment_ms": 224.466,
+      "selection_ms": 455.628,
+      "decision_ms": 680.094,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.037,
+            "upstream_ms": 224.245,
+            "validation_ms": 0.183,
+            "service_reported_ms": 217.88045999710448,
+            "backend_total_ms": 224.466,
+            "forward_passes": 1
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.046,
+            "upstream_ms": 452.458,
+            "validation_ms": 0.196,
+            "service_reported_ms": 445.2878280135337,
+            "backend_total_ms": 452.702,
+            "forward_passes": 1
+          }
+        }
+      ],
+      "service_ms": 663.1682880106382
+    },
+    {
+      "case": "agent-finance",
+      "phase": "agent",
+      "id": "ac53f2ebab5534144eda05f6",
+      "provider": "liquid",
+      "assessment_ms": 186.486,
+      "selection_ms": 426.848,
+      "decision_ms": 613.334,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.041,
+            "upstream_ms": 186.257,
+            "validation_ms": 0.187,
+            "service_reported_ms": 180.2998060011305,
+            "backend_total_ms": 186.486,
+            "forward_passes": 1
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.047,
+            "upstream_ms": 423.941,
+            "validation_ms": 0.185,
+            "service_reported_ms": 417.6648010034114,
+            "backend_total_ms": 424.174,
+            "forward_passes": 1
+          }
+        }
+      ],
+      "service_ms": 597.9646070045419
+    },
+    {
+      "case": "agent-finance",
+      "phase": "agent",
+      "id": "4a28cd3f20805080eb455574",
+      "provider": "liquid",
+      "assessment_ms": 541.852,
+      "selection_ms": 466.539,
+      "decision_ms": 1008.391,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.036,
+            "upstream_ms": 541.637,
+            "validation_ms": 0.179,
+            "service_reported_ms": 244.43704000441357,
+            "backend_total_ms": 541.852,
+            "forward_passes": 1
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.049,
+            "upstream_ms": 463.374,
+            "validation_ms": 0.19,
+            "service_reported_ms": 456.4464449940715,
+            "backend_total_ms": 463.615,
+            "forward_passes": 1
+          }
+        }
+      ],
+      "service_ms": 700.8834849984851
+    },
+    {
+      "case": "agent-healthcare",
+      "phase": "agent",
+      "id": "986fb80587e889b3780c27e2",
+      "provider": "liquid",
+      "assessment_ms": 188.12,
+      "selection_ms": 385.894,
+      "decision_ms": 574.014,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.033,
+            "upstream_ms": 187.889,
+            "validation_ms": 0.196,
+            "service_reported_ms": 179.5650209824089,
+            "backend_total_ms": 188.12,
+            "forward_passes": 1
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.055,
+            "upstream_ms": 383.008,
+            "validation_ms": 0.188,
+            "service_reported_ms": 376.362965995213,
+            "backend_total_ms": 383.253,
+            "forward_passes": 1
+          }
+        }
+      ],
+      "service_ms": 555.9279869776219
+    },
+    {
+      "case": "agent-healthcare",
+      "phase": "agent",
+      "id": "3dcabeccf588f3604555687b",
+      "provider": "liquid",
+      "assessment_ms": 224.37,
+      "selection_ms": 432.242,
+      "decision_ms": 656.612,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.037,
+            "upstream_ms": 224.151,
+            "validation_ms": 0.18,
+            "service_reported_ms": 217.81009100959636,
+            "backend_total_ms": 224.37,
+            "forward_passes": 1
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.048,
+            "upstream_ms": 429.304,
+            "validation_ms": 0.233,
+            "service_reported_ms": 422.5892630056478,
+            "backend_total_ms": 429.586,
+            "forward_passes": 1
+          }
+        }
+      ],
+      "service_ms": 640.3993540152442
+    },
+    {
+      "case": "agent-insurance",
+      "phase": "agent",
+      "id": "85f695f62c3d532a091f617b",
+      "provider": "liquid",
+      "assessment_ms": 186.604,
+      "selection_ms": 414.249,
+      "decision_ms": 600.853,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.032,
+            "upstream_ms": 186.391,
+            "validation_ms": 0.18,
+            "service_reported_ms": 180.25777500588447,
+            "backend_total_ms": 186.604,
+            "forward_passes": 1
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.05,
+            "upstream_ms": 411.567,
+            "validation_ms": 0.199,
+            "service_reported_ms": 373.000494990265,
+            "backend_total_ms": 411.817,
+            "forward_passes": 1
+          }
+        }
+      ],
+      "service_ms": 553.2582699961495
+    },
+    {
+      "case": "agent-insurance",
+      "phase": "agent",
+      "id": "d30a92ac3cfb7c96c1508b56",
+      "provider": "liquid",
+      "assessment_ms": 249.32,
+      "selection_ms": 432.069,
+      "decision_ms": 681.389,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.038,
+            "upstream_ms": 249.101,
+            "validation_ms": 0.18,
+            "service_reported_ms": 242.61169400415383,
+            "backend_total_ms": 249.32,
+            "forward_passes": 1
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.046,
+            "upstream_ms": 429.277,
+            "validation_ms": 0.187,
+            "service_reported_ms": 422.8406199836172,
+            "backend_total_ms": 429.511,
+            "forward_passes": 1
+          }
+        }
+      ],
+      "service_ms": 665.452313987771
+    },
+    {
+      "case": "agent-legal",
+      "phase": "agent",
+      "id": "8378edea24fb5775323cbcd3",
+      "provider": "liquid",
+      "assessment_ms": 188.739,
+      "selection_ms": 384.437,
+      "decision_ms": 573.176,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.036,
+            "upstream_ms": 188.488,
+            "validation_ms": 0.214,
+            "service_reported_ms": 180.22939001093619,
+            "backend_total_ms": 188.739,
+            "forward_passes": 1
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.051,
+            "upstream_ms": 381.623,
+            "validation_ms": 0.193,
+            "service_reported_ms": 375.15909198555164,
+            "backend_total_ms": 381.869,
+            "forward_passes": 1
+          }
+        }
+      ],
+      "service_ms": 555.3884819964878
+    },
+    {
+      "case": "agent-legal",
+      "phase": "agent",
+      "id": "a2b9586d7c3136716d45b335",
+      "provider": "liquid",
+      "assessment_ms": 225.147,
+      "selection_ms": 428.252,
+      "decision_ms": 653.399,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.039,
+            "upstream_ms": 224.926,
+            "validation_ms": 0.181,
+            "service_reported_ms": 218.1619420007337,
+            "backend_total_ms": 225.147,
+            "forward_passes": 1
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.051,
+            "upstream_ms": 425.132,
+            "validation_ms": 0.19,
+            "service_reported_ms": 418.5644200188108,
+            "backend_total_ms": 425.373,
+            "forward_passes": 1
+          }
+        }
+      ],
+      "service_ms": 636.7263620195445
+    },
+    {
+      "case": "agent-logistics",
+      "phase": "agent",
+      "id": "357d10d11195b5c301288967",
+      "provider": "liquid",
+      "assessment_ms": 189.062,
+      "selection_ms": 383.796,
+      "decision_ms": 572.858,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.038,
+            "upstream_ms": 188.816,
+            "validation_ms": 0.206,
+            "service_reported_ms": 180.27588800759986,
+            "backend_total_ms": 189.062,
+            "forward_passes": 1
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.057,
+            "upstream_ms": 380.841,
+            "validation_ms": 0.213,
+            "service_reported_ms": 374.26300800871104,
+            "backend_total_ms": 381.112,
+            "forward_passes": 1
+          }
+        }
+      ],
+      "service_ms": 554.5388960163109
+    },
+    {
+      "case": "agent-logistics",
+      "phase": "agent",
+      "id": "b19dd7efa67f2f5b2155d328",
+      "provider": "liquid",
+      "assessment_ms": 250.248,
+      "selection_ms": 466.075,
+      "decision_ms": 716.323,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.037,
+            "upstream_ms": 250.031,
+            "validation_ms": 0.179,
+            "service_reported_ms": 244.04458299977705,
+            "backend_total_ms": 250.248,
+            "forward_passes": 1
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.048,
+            "upstream_ms": 463.027,
+            "validation_ms": 0.185,
+            "service_reported_ms": 455.75537701370195,
+            "backend_total_ms": 463.261,
+            "forward_passes": 1
+          }
+        }
+      ],
+      "service_ms": 699.799960013479
+    },
+    {
+      "case": "agent-manufacturing",
+      "phase": "agent",
+      "id": "90d9d944f2d11a329ccf56a5",
+      "provider": "liquid",
+      "assessment_ms": 188.581,
+      "selection_ms": 385.976,
+      "decision_ms": 574.557,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.037,
+            "upstream_ms": 188.354,
+            "validation_ms": 0.189,
+            "service_reported_ms": 180.2955449966248,
+            "backend_total_ms": 188.581,
+            "forward_passes": 1
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.043,
+            "upstream_ms": 383.257,
+            "validation_ms": 0.192,
+            "service_reported_ms": 376.3073330046609,
+            "backend_total_ms": 383.493,
+            "forward_passes": 1
+          }
+        }
+      ],
+      "service_ms": 556.6028780012857
+    },
+    {
+      "case": "agent-manufacturing",
+      "phase": "agent",
+      "id": "64c90b3f157a0edabb7a048b",
+      "provider": "liquid",
+      "assessment_ms": 254.407,
+      "selection_ms": 463.002,
+      "decision_ms": 717.409,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.037,
+            "upstream_ms": 254.189,
+            "validation_ms": 0.18,
+            "service_reported_ms": 246.30598700605333,
+            "backend_total_ms": 254.407,
+            "forward_passes": 1
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.052,
+            "upstream_ms": 459.781,
+            "validation_ms": 0.19,
+            "service_reported_ms": 453.32143499399535,
+            "backend_total_ms": 460.024,
+            "forward_passes": 1
+          }
+        }
+      ],
+      "service_ms": 699.6274220000487
+    },
+    {
+      "case": "agent-public-services",
+      "phase": "agent",
+      "id": "298018f5ba10a0cdebdcdf74",
+      "provider": "liquid",
+      "assessment_ms": 187.991,
+      "selection_ms": 431.854,
+      "decision_ms": 619.845,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.038,
+            "upstream_ms": 187.768,
+            "validation_ms": 0.185,
+            "service_reported_ms": 179.44216998876072,
+            "backend_total_ms": 187.991,
+            "forward_passes": 1
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.042,
+            "upstream_ms": 429.005,
+            "validation_ms": 0.191,
+            "service_reported_ms": 421.97996500181034,
+            "backend_total_ms": 429.239,
+            "forward_passes": 1
+          }
+        }
+      ],
+      "service_ms": 601.4221349905711
+    },
+    {
+      "case": "agent-public-services",
+      "phase": "agent",
+      "id": "2e4b14367d93a940bf83c6dd",
+      "provider": "liquid",
+      "assessment_ms": 225.16,
+      "selection_ms": 455.259,
+      "decision_ms": 680.419,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.034,
+            "upstream_ms": 224.938,
+            "validation_ms": 0.187,
+            "service_reported_ms": 218.76348898513243,
+            "backend_total_ms": 225.16,
+            "forward_passes": 1
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.05,
+            "upstream_ms": 452.121,
+            "validation_ms": 0.195,
+            "service_reported_ms": 445.63871799618937,
+            "backend_total_ms": 452.366,
+            "forward_passes": 1
+          }
+        }
+      ],
+      "service_ms": 664.4022069813218
+    },
+    {
+      "case": "agent-retail-followup",
+      "phase": "agent",
+      "id": "4a5d00bfc8b9951ad905fb2f",
+      "provider": "liquid",
+      "assessment_ms": 308.718,
+      "selection_ms": 473.877,
+      "decision_ms": 782.595,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.039,
+            "upstream_ms": 308.49,
+            "validation_ms": 0.188,
+            "service_reported_ms": 300.27148299268447,
+            "backend_total_ms": 308.718,
+            "forward_passes": 1
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.045,
+            "upstream_ms": 470.831,
+            "validation_ms": 0.184,
+            "service_reported_ms": 464.3894759938121,
+            "backend_total_ms": 471.061,
+            "forward_passes": 1
+          }
+        }
+      ],
+      "service_ms": 764.6609589864966
+    },
+    {
+      "case": "agent-retail",
+      "phase": "agent",
+      "id": "491e04ba90522ebeb5358e34",
+      "provider": "liquid",
+      "assessment_ms": 187.404,
+      "selection_ms": 386.697,
+      "decision_ms": 574.101,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.035,
+            "upstream_ms": 187.135,
+            "validation_ms": 0.232,
+            "service_reported_ms": 180.31349798548035,
+            "backend_total_ms": 187.404,
+            "forward_passes": 1
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.047,
+            "upstream_ms": 384.143,
+            "validation_ms": 0.191,
+            "service_reported_ms": 377.546619012719,
+            "backend_total_ms": 384.382,
+            "forward_passes": 1
+          }
+        }
+      ],
+      "service_ms": 557.8601169981994
+    },
+    {
+      "case": "agent-retail",
+      "phase": "agent",
+      "id": "04b6ce09b577dd39e29e9777",
+      "provider": "liquid",
+      "assessment_ms": 250.963,
+      "selection_ms": 434.029,
+      "decision_ms": 684.992,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.04,
+            "upstream_ms": 250.739,
+            "validation_ms": 0.184,
+            "service_reported_ms": 244.60445198928937,
+            "backend_total_ms": 250.963,
+            "forward_passes": 1
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.051,
+            "upstream_ms": 431.012,
+            "validation_ms": 0.198,
+            "service_reported_ms": 424.35665597440675,
+            "backend_total_ms": 431.263,
+            "forward_passes": 1
+          }
+        }
+      ],
+      "service_ms": 668.9611079636961
+    },
+    {
+      "case": "agent-saas",
+      "phase": "agent",
+      "id": "035208d59a3843c8960ff557",
+      "provider": "liquid",
+      "assessment_ms": 191.796,
+      "selection_ms": 387.158,
+      "decision_ms": 578.954,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.041,
+            "upstream_ms": 191.534,
+            "validation_ms": 0.22,
+            "service_reported_ms": 180.30359700787812,
+            "backend_total_ms": 191.796,
+            "forward_passes": 1
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.053,
+            "upstream_ms": 384.314,
+            "validation_ms": 0.192,
+            "service_reported_ms": 377.61411597603,
+            "backend_total_ms": 384.559,
+            "forward_passes": 1
+          }
+        }
+      ],
+      "service_ms": 557.9177129839081
+    },
+    {
+      "case": "agent-saas",
+      "phase": "agent",
+      "id": "01c5b5b699574f18005cc561",
+      "provider": "liquid",
+      "assessment_ms": 252.677,
+      "selection_ms": 434.527,
+      "decision_ms": 687.204,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.042,
+            "upstream_ms": 252.435,
+            "validation_ms": 0.199,
+            "service_reported_ms": 245.88937297812663,
+            "backend_total_ms": 252.677,
+            "forward_passes": 1
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.05,
+            "upstream_ms": 431.563,
+            "validation_ms": 0.189,
+            "service_reported_ms": 424.8715690046083,
+            "backend_total_ms": 431.803,
+            "forward_passes": 1
+          }
+        }
+      ],
+      "service_ms": 670.760941982735
+    },
+    {
+      "case": "agent-telecom",
+      "phase": "agent",
+      "id": "f74c00a5d3b15dab838faa0c",
+      "provider": "liquid",
+      "assessment_ms": 187.887,
+      "selection_ms": 429.114,
+      "decision_ms": 617.001,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.029,
+            "upstream_ms": 187.672,
+            "validation_ms": 0.186,
+            "service_reported_ms": 179.3743240123149,
+            "backend_total_ms": 187.887,
+            "forward_passes": 1
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.051,
+            "upstream_ms": 426.068,
+            "validation_ms": 0.201,
+            "service_reported_ms": 419.7354019852355,
+            "backend_total_ms": 426.32,
+            "forward_passes": 1
+          }
+        }
+      ],
+      "service_ms": 599.1097259975504
+    },
+    {
+      "case": "agent-telecom",
+      "phase": "agent",
+      "id": "ada2fb6ed99593925707899c",
+      "provider": "liquid",
+      "assessment_ms": 224.752,
+      "selection_ms": 455.111,
+      "decision_ms": 679.863,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.036,
+            "upstream_ms": 224.515,
+            "validation_ms": 0.2,
+            "service_reported_ms": 218.3747270028107,
+            "backend_total_ms": 224.752,
+            "forward_passes": 1
+          }
+        },
+        {
+          "mode": "selection",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.052,
+            "upstream_ms": 451.819,
+            "validation_ms": 0.198,
+            "service_reported_ms": 445.3909349977039,
+            "backend_total_ms": 452.071,
+            "forward_passes": 1
+          }
+        }
+      ],
+      "service_ms": 663.7656620005146
+    }
+  ],
+  "single_stage_excluded_from_two_stage": [
+    {
+      "case": "no-eligible-model",
+      "phase": "live-verified",
+      "id": "be982fa0a161b2b93bc5ea98",
+      "provider": "liquid",
+      "assessment_ms": 109.207,
+      "selection_ms": 0,
+      "decision_ms": 109.207,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.035,
+            "upstream_ms": 108.959,
+            "validation_ms": 0.212,
+            "service_reported_ms": 100.38472499581985,
+            "backend_total_ms": 109.207,
+            "forward_passes": 1
+          }
+        }
+      ]
+    },
+    {
+      "case": "unsupported-image",
+      "phase": "live-verified",
+      "id": "dc12a30d1880aa50c3ae5f66",
+      "provider": "liquid",
+      "assessment_ms": 105.935,
+      "selection_ms": 0,
+      "decision_ms": 105.935,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.037,
+            "upstream_ms": 105.709,
+            "validation_ms": 0.188,
+            "service_reported_ms": 99.7152149793692,
+            "backend_total_ms": 105.935,
+            "forward_passes": 1
+          }
+        }
+      ]
+    },
+    {
+      "case": "unsupported-video",
+      "phase": "live-verified",
+      "id": "fdbd8f8b6a74999727bab171",
+      "provider": "liquid",
+      "assessment_ms": 106.39,
+      "selection_ms": 0,
+      "decision_ms": 106.39,
+      "calls": [
+        {
+          "mode": "profile",
+          "timings": {
+            "execution": "batch",
+            "queue_ms": 0.037,
+            "upstream_ms": 106.153,
+            "validation_ms": 0.199,
+            "service_reported_ms": 100.01597300288267,
+            "backend_total_ms": 106.39,
+            "forward_passes": 1
+          }
+        }
+      ]
+    }
+  ]
+}

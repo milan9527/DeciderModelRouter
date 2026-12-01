@@ -1,0 +1,1127 @@
+{
+  "scope": "Functional acceptance; passed does not mean content is correct",
+  "checks": [
+    {
+      "phase": "live-verified",
+      "name": "infrastructure-and-catalog",
+      "passed": true,
+      "details": {
+        "states": {
+          "liquid": {
+            "api": "ready",
+            "decision": {
+              "provider": "liquid",
+              "connected": true,
+              "check_ms": 7.691,
+              "message": "GPU 决策服务可连接"
+            },
+            "bedrock_configured": true
+          },
+          "decider": {
+            "api": "ready",
+            "decision": {
+              "provider": "decider",
+              "connected": true,
+              "check_ms": 3.971,
+              "message": "GPU 决策服务可连接"
+            },
+            "bedrock_configured": true
+          },
+          "h2o": {
+            "api": "ready",
+            "decision": {
+              "provider": "h2o",
+              "connected": true,
+              "check_ms": 4.905,
+              "message": "GPU 决策服务可连接"
+            },
+            "bedrock_configured": true
+          }
+        },
+        "models": 128,
+        "templates": 27
+      }
+    },
+    {
+      "phase": "live-verified",
+      "name": "ordinary-account-admin-denied",
+      "passed": true,
+      "details": {
+        "detail": "此操作需要管理员权限"
+      }
+    },
+    {
+      "phase": "live-verified",
+      "name": "route-liquid",
+      "passed": true,
+      "details": {
+        "id": "eb37c3afdabff6fafa51533e",
+        "status": "selected",
+        "model": null,
+        "workflow": "general_text",
+        "text": null,
+        "deltas": 0,
+        "cache": null,
+        "decision_ms": 652.52,
+        "decision_calls": 2,
+        "artifact_count": 0,
+        "retry_count": null,
+        "fallback_count": null
+      }
+    },
+    {
+      "phase": "live-verified",
+      "name": "route-decider",
+      "passed": true,
+      "details": {
+        "id": "f246874a430e86d05f2a065a",
+        "status": "selected",
+        "model": null,
+        "workflow": "speech",
+        "text": null,
+        "deltas": 0,
+        "cache": null,
+        "decision_ms": 199.178,
+        "decision_calls": 2,
+        "artifact_count": 0,
+        "retry_count": null,
+        "fallback_count": null
+      }
+    },
+    {
+      "phase": "live-verified",
+      "name": "route-h2o",
+      "passed": true,
+      "details": {
+        "id": "241af13e5be898c8235646e1",
+        "status": "selected",
+        "model": null,
+        "workflow": "general_text",
+        "text": null,
+        "deltas": 0,
+        "cache": null,
+        "decision_ms": 2668.22,
+        "decision_calls": 2,
+        "artifact_count": 0,
+        "retry_count": null,
+        "fallback_count": null
+      }
+    },
+    {
+      "phase": "live-verified",
+      "name": "replay",
+      "passed": true,
+      "details": {
+        "id": "21ffb154a1224c87615b9933",
+        "status": "selected",
+        "model": null,
+        "workflow": "coding",
+        "text": null,
+        "deltas": 0,
+        "cache": null,
+        "decision_ms": null,
+        "decision_calls": 0,
+        "artifact_count": 0,
+        "retry_count": null,
+        "fallback_count": null
+      }
+    },
+    {
+      "phase": "live-verified",
+      "name": "no-eligible-model",
+      "passed": true,
+      "details": {
+        "id": "be982fa0a161b2b93bc5ea98",
+        "status": "no_route",
+        "model": null,
+        "workflow": "general_text",
+        "text": null,
+        "deltas": 0,
+        "cache": null,
+        "decision_ms": 109.207,
+        "decision_calls": 1,
+        "artifact_count": 0,
+        "retry_count": null,
+        "fallback_count": null
+      }
+    },
+    {
+      "phase": "live-verified",
+      "name": "request-boundaries",
+      "passed": true,
+      "details": {
+        "duplicate": 409,
+        "invalid_replay": 422,
+        "stale_catalog": 409
+      }
+    },
+    {
+      "phase": "live-verified",
+      "name": "text-streaming",
+      "passed": true,
+      "details": {
+        "id": "68b20584b18ef2d5e55e3ee3",
+        "status": "executed",
+        "model": "openai.gpt-5.6-sol",
+        "workflow": "general_text",
+        "text": "模块测试通过。",
+        "deltas": 1,
+        "cache": {
+          "enabled": true,
+          "supported": false,
+          "checkpoints": 0,
+          "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
+          "observed": false,
+          "read_tokens": 0,
+          "write_tokens": 0,
+          "total_input_tokens": 14,
+          "note": "命中以 Bedrock cacheReadInputTokens 为准；inputTokens 不包含缓存读写。缓存费用未知时不估算折扣。"
+        },
+        "decision_ms": 652.194,
+        "decision_calls": 2,
+        "artifact_count": 0,
+        "retry_count": 0,
+        "fallback_count": 0
+      }
+    },
+    {
+      "phase": "live-verified",
+      "name": "text-nonstream",
+      "passed": true,
+      "details": {
+        "id": "9a17c5c341f353995f4d4b17",
+        "status": "executed",
+        "model": "openai.gpt-6-luna",
+        "workflow": "reasoning",
+        "text": "{\"sum\":7}",
+        "deltas": 0,
+        "cache": {
+          "enabled": true,
+          "supported": false,
+          "checkpoints": 0,
+          "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
+          "observed": true,
+          "read_tokens": 0,
+          "write_tokens": 0,
+          "total_input_tokens": 15,
+          "note": "命中以 Bedrock cacheReadInputTokens 为准；inputTokens 不包含缓存读写。缓存费用未知时不估算折扣。"
+        },
+        "decision_ms": 740.823,
+        "decision_calls": 2,
+        "artifact_count": 0,
+        "retry_count": 0,
+        "fallback_count": 0
+      }
+    },
+    {
+      "phase": "live-verified",
+      "name": "memory-first",
+      "passed": false,
+      "error": "AssertionError: {'type': 'completed', 'request_id': 'e02f7bea75229836fe0e861c', 'sequence': 9, 'elapsed_ms': 345.572, 'data': {'status': 'no_route', 'route_ms': 275.827, 'backend_total_ms': 345.56}}",
+      "details": {},
+      "interpretation": "Liquid abstained with the explicit old Nova Micro whitelist; no target invoked. Supplement uses default routing for memory and H2O+Nova Micro for cache, a different condition."
+    },
+    {
+      "phase": "live-verified",
+      "name": "memory-followup",
+      "passed": false,
+      "error": "AssertionError: {'type': 'completed', 'request_id': 'a87af1b269e844aa8e992651', 'sequence': 9, 'elapsed_ms': 350.975, 'data': {'status': 'no_route', 'route_ms': 281.03, 'backend_total_ms': 350.963}}",
+      "details": {},
+      "interpretation": "Liquid abstained with the explicit old Nova Micro whitelist; no target invoked. Supplement uses default routing for memory and H2O+Nova Micro for cache, a different condition."
+    },
+    {
+      "phase": "live-verified",
+      "name": "cache-first",
+      "passed": false,
+      "error": "AssertionError: {'type': 'completed', 'request_id': 'ea2a392e8705923412edee27', 'sequence': 9, 'elapsed_ms': 451.374, 'data': {'status': 'no_route', 'route_ms': 387.342, 'backend_total_ms': 451.362}}",
+      "details": {},
+      "interpretation": "Liquid abstained with the explicit old Nova Micro whitelist; no target invoked. Supplement uses default routing for memory and H2O+Nova Micro for cache, a different condition."
+    },
+    {
+      "phase": "live-verified",
+      "name": "cache-followup",
+      "passed": false,
+      "error": "AssertionError: {'type': 'completed', 'request_id': '14d9fdb4c02964cc95529e2d', 'sequence': 9, 'elapsed_ms': 353.254, 'data': {'status': 'no_route', 'route_ms': 282.229, 'backend_total_ms': 353.242}}",
+      "details": {},
+      "interpretation": "Liquid abstained with the explicit old Nova Micro whitelist; no target invoked. Supplement uses default routing for memory and H2O+Nova Micro for cache, a different condition."
+    },
+    {
+      "phase": "live-verified",
+      "name": "new-session",
+      "passed": false,
+      "error": "AssertionError: {'type': 'completed', 'request_id': '814b707e0de2a6574e76b5fb', 'sequence': 9, 'elapsed_ms': 342.529, 'data': {'status': 'no_route', 'route_ms': 275.282, 'backend_total_ms': 342.517}}",
+      "details": {},
+      "interpretation": "Liquid abstained with the explicit old Nova Micro whitelist; no target invoked. Supplement uses default routing for memory and H2O+Nova Micro for cache, a different condition."
+    },
+    {
+      "phase": "live-verified",
+      "name": "media-upload-download-isolation",
+      "passed": true,
+      "details": {
+        "image": [
+          {
+            "id": "6fee23ad62e7cd00f069340c83224286",
+            "kind": "image"
+          }
+        ],
+        "audio": [
+          {
+            "id": "aac7742fdee40db6ff801cbe2778e468",
+            "kind": "audio"
+          }
+        ],
+        "video": [
+          {
+            "id": "46f9d834d5d34b263866481002a1bdc7",
+            "kind": "video"
+          }
+        ]
+      }
+    },
+    {
+      "phase": "live-verified",
+      "name": "media-vision",
+      "passed": true,
+      "details": {
+        "id": "e7ce703e72abda4015ddb886",
+        "status": "executed",
+        "model": "openai.gpt-5.4",
+        "workflow": "vision",
+        "text": "red",
+        "deltas": 1,
+        "cache": {
+          "enabled": true,
+          "supported": false,
+          "checkpoints": 0,
+          "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
+          "observed": false,
+          "read_tokens": 0,
+          "write_tokens": 0,
+          "total_input_tokens": 83,
+          "note": "命中以 Bedrock cacheReadInputTokens 为准；inputTokens 不包含缓存读写。缓存费用未知时不估算折扣。"
+        },
+        "decision_ms": 498.226,
+        "decision_calls": 2,
+        "artifact_count": 0,
+        "retry_count": 0,
+        "fallback_count": 0
+      }
+    },
+    {
+      "phase": "live-verified",
+      "name": "media-video",
+      "passed": true,
+      "details": {
+        "id": "447cbd76eac73aebbcb126cd",
+        "status": "executed",
+        "model": "twelvelabs.pegasus-1-5-v1:0",
+        "workflow": "video_understanding",
+        "text": "The video captures the gradual blooming of a red flower bud against a backdrop of green and purple leaves, with the petals slowly unfurling to reveal the flower's vibrant interior over the course of 5 seconds.",
+        "deltas": 0,
+        "cache": null,
+        "decision_ms": 164.601,
+        "decision_calls": 2,
+        "artifact_count": 0,
+        "retry_count": 0,
+        "fallback_count": 0
+      }
+    },
+    {
+      "phase": "live-verified",
+      "name": "media-audio",
+      "passed": true,
+      "details": {
+        "id": "8bd72aaa369c2fcccbb138ba",
+        "status": "executed",
+        "model": "mistral.voxtral-mini-3b-2507",
+        "workflow": "audio_understanding",
+        "text": "*DevicesJoin from number live conference - the K.CG discretionary Disclaimer and welcome to transcribe audio, please listen to me and the say on I said \"we\" you. \"What good it would be if you said?\"",
+        "deltas": 0,
+        "cache": null,
+        "decision_ms": 148.567,
+        "decision_calls": 2,
+        "artifact_count": 0,
+        "retry_count": 0,
+        "fallback_count": 0
+      }
+    },
+    {
+      "phase": "live-verified",
+      "name": "media-speech",
+      "passed": true,
+      "details": {
+        "id": "29215db4f931b6bdbbb63a85",
+        "status": "executed",
+        "model": "amazon.nova-2-5-sonic",
+        "workflow": "speech",
+        "text": "Hello, welcome to the model gateway.",
+        "deltas": 0,
+        "cache": null,
+        "decision_ms": 141.612,
+        "decision_calls": 2,
+        "artifact_count": 1,
+        "retry_count": 0,
+        "fallback_count": 0
+      }
+    },
+    {
+      "phase": "live-verified",
+      "name": "media-embedding",
+      "passed": true,
+      "details": {
+        "id": "4a67ee1c5786f3d43dc345a6",
+        "status": "executed",
+        "model": "amazon.titan-embed-text-v2:0",
+        "workflow": "embedding",
+        "text": "已生成 1024 维检索向量；预览前 12 维。",
+        "deltas": 0,
+        "cache": null,
+        "decision_ms": 176.607,
+        "decision_calls": 2,
+        "artifact_count": 0,
+        "retry_count": 0,
+        "fallback_count": 0
+      }
+    },
+    {
+      "phase": "live-verified",
+      "name": "media-rerank",
+      "passed": true,
+      "details": {
+        "id": "eacc68b606ff6344a51d93d9",
+        "status": "executed",
+        "model": "cohere.rerank-v3-5:0",
+        "workflow": "rerank",
+        "text": "1. [1] Dogs bark. (0.5629)\n2. [2] Birds sing. (0.1025)\n3. [0] Cats meow. (0.0773)",
+        "deltas": 0,
+        "cache": null,
+        "decision_ms": 139.23,
+        "decision_calls": 2,
+        "artifact_count": 0,
+        "retry_count": 0,
+        "fallback_count": 0
+      }
+    },
+    {
+      "phase": "live-verified",
+      "name": "media-image-edit",
+      "passed": true,
+      "details": {
+        "id": "7c3c59e01ec4750b32f2d5cb",
+        "status": "executed",
+        "model": "stability.stable-image-remove-background-v1:0",
+        "workflow": "image",
+        "text": "图片已生成，可预览和下载。",
+        "deltas": 0,
+        "cache": null,
+        "decision_ms": 139.194,
+        "decision_calls": 2,
+        "artifact_count": 1,
+        "retry_count": 0,
+        "fallback_count": 0
+      }
+    },
+    {
+      "phase": "live-verified",
+      "name": "unsupported-image",
+      "passed": true,
+      "details": {
+        "id": "dc12a30d1880aa50c3ae5f66",
+        "status": "no_route",
+        "model": null,
+        "workflow": "image",
+        "text": null,
+        "deltas": 0,
+        "cache": null,
+        "decision_ms": 105.935,
+        "decision_calls": 1,
+        "artifact_count": 0,
+        "retry_count": null,
+        "fallback_count": null
+      }
+    },
+    {
+      "phase": "live-verified",
+      "name": "unsupported-video",
+      "passed": true,
+      "details": {
+        "id": "fdbd8f8b6a74999727bab171",
+        "status": "no_route",
+        "model": null,
+        "workflow": "video",
+        "text": null,
+        "deltas": 0,
+        "cache": null,
+        "decision_ms": 106.39,
+        "decision_calls": 1,
+        "artifact_count": 0,
+        "retry_count": null,
+        "fallback_count": null
+      }
+    },
+    {
+      "phase": "live-verified",
+      "name": "classification-evaluation",
+      "passed": true,
+      "details": {
+        "id": "0ead040e9bffeb78974b9b3c",
+        "summary": [
+          {
+            "provider": "liquid",
+            "samples": 1,
+            "planned_samples": 1,
+            "completed_calls": 1,
+            "failed_calls": 0,
+            "exact_matches": 1,
+            "exact_match_rate": 1.0,
+            "field_accuracy": {
+              "workflow": 1.0,
+              "difficulty": 1.0,
+              "stronger_model_benefit": 1.0,
+              "latency": 1.0,
+              "tools": 1.0,
+              "structured_output": 1.0,
+              "languages": 1.0
+            },
+            "http_p50_ms": 106.756,
+            "http_p95_ms": 106.756,
+            "latency_samples": 1
+          },
+          {
+            "provider": "decider",
+            "samples": 1,
+            "planned_samples": 1,
+            "completed_calls": 1,
+            "failed_calls": 0,
+            "exact_matches": 0,
+            "exact_match_rate": 0.0,
+            "field_accuracy": {
+              "workflow": 0.0,
+              "difficulty": 1.0,
+              "stronger_model_benefit": 1.0,
+              "latency": 1.0,
+              "tools": 1.0,
+              "structured_output": 1.0,
+              "languages": 0.0
+            },
+            "http_p50_ms": 139.047,
+            "http_p95_ms": 139.047,
+            "latency_samples": 1
+          },
+          {
+            "provider": "h2o",
+            "samples": 1,
+            "planned_samples": 1,
+            "completed_calls": 1,
+            "failed_calls": 0,
+            "exact_matches": 0,
+            "exact_match_rate": 0.0,
+            "field_accuracy": {
+              "workflow": 1.0,
+              "difficulty": 1.0,
+              "stronger_model_benefit": 1.0,
+              "latency": 1.0,
+              "tools": 1.0,
+              "structured_output": 1.0,
+              "languages": 0.0
+            },
+            "http_p50_ms": 314.857,
+            "http_p95_ms": 314.857,
+            "latency_samples": 1
+          }
+        ],
+        "target_model_calls": 0
+      }
+    },
+    {
+      "phase": "live-verified",
+      "name": "effect-evaluation-and-review",
+      "passed": false,
+      "error": "AssertionError: {'case_id': 'custom-1', 'provider': 'liquid', 'arm': 'routed', 'status': 'completed', 'task': {'text': 'Reply only AUDIT_OK.', 'allow_cross_region': True, 'include_legacy': False, 'routing_preferences': {'cost_tier': 'medium', 'benchmark_release': 'auto', 'input_tokens': None, 'expected_output_tokens': 128, 'max_output_tokens': 4096, 'min_success_rate': None, 'max_latency_ms': None, 'min_context_tokens': None, 'max_reference_cost_usd': None, 'allowed_models': None, 'excluded_models': []}, 'attachments': [], 'output_modality': 'auto', 'media_options': {'image_operation': 'generate', 'voice': 'tiffany', 'seed': 0, 'edit_target': '', 'outpaint_pixels': 128, 'documents': []}}, 'g",
+      "details": {},
+      "interpretation": "Test expected executed, API correctly returned completed; original persisted output passed exact grading; review verified subsequently."
+    },
+    {
+      "phase": "live-verified",
+      "name": "agent-retail",
+      "passed": true,
+      "details": {
+        "id": "99f75e6b4d61591c97a5513d",
+        "session_id": "716154e6f8e2f1dda06df0d7",
+        "metrics": {
+          "model_calls": 2,
+          "tool_calls": 3,
+          "model_switches": 0,
+          "retained_calls": 1,
+          "cache_read_tokens": 0
+        },
+        "models": [
+          "anthropic.claude-haiku-5-5",
+          "anthropic.claude-haiku-5-5"
+        ]
+      }
+    },
+    {
+      "phase": "live-verified",
+      "name": "agent-retail-followup",
+      "passed": true,
+      "details": {
+        "id": "471eb73032e69dab80983084",
+        "session_id": "716154e6f8e2f1dda06df0d7",
+        "metrics": {
+          "model_calls": 1,
+          "tool_calls": 0,
+          "model_switches": 1,
+          "retained_calls": 0,
+          "cache_read_tokens": 0
+        },
+        "models": [
+          "anthropic.claude-fable-5-2"
+        ]
+      }
+    },
+    {
+      "phase": "live-verified",
+      "name": "agent-manufacturing",
+      "passed": true,
+      "details": {
+        "id": "2067ace4b529e29eff40fc00",
+        "session_id": "ae426b232fad404ea5772ae4",
+        "metrics": {
+          "model_calls": 2,
+          "tool_calls": 3,
+          "model_switches": 0,
+          "retained_calls": 1,
+          "cache_read_tokens": 0
+        },
+        "models": [
+          "openai.gpt-6-astra",
+          "openai.gpt-6-astra"
+        ]
+      }
+    },
+    {
+      "phase": "live-verified",
+      "name": "agent-finance",
+      "passed": true,
+      "details": {
+        "id": "b6be3c3113d35249f76318f7",
+        "session_id": "7bfa3d11fad4bc70e1581a02",
+        "metrics": {
+          "model_calls": 2,
+          "tool_calls": 3,
+          "model_switches": 1,
+          "retained_calls": 0,
+          "cache_read_tokens": 0
+        },
+        "models": [
+          "openai.gpt-6-astra",
+          "openai.gpt-6.2-astra"
+        ]
+      }
+    },
+    {
+      "phase": "live-verified",
+      "name": "agent-insurance",
+      "passed": true,
+      "details": {
+        "id": "b8b628c910dcfc0b2ea513a7",
+        "session_id": "dae863eaa8a4daf8f3a27217",
+        "metrics": {
+          "model_calls": 2,
+          "tool_calls": 3,
+          "model_switches": 0,
+          "retained_calls": 1,
+          "cache_read_tokens": 0
+        },
+        "models": [
+          "anthropic.claude-fable-5-2",
+          "anthropic.claude-fable-5-2"
+        ]
+      }
+    },
+    {
+      "phase": "live-verified",
+      "name": "agent-healthcare",
+      "passed": true,
+      "details": {
+        "id": "78b97f806b2457579b1d8026",
+        "session_id": "b9c9dcea4f4c28d66768f9a0",
+        "metrics": {
+          "model_calls": 2,
+          "tool_calls": 3,
+          "model_switches": 0,
+          "retained_calls": 1,
+          "cache_read_tokens": 0
+        },
+        "models": [
+          "anthropic.claude-fable-5-2",
+          "anthropic.claude-fable-5-2"
+        ]
+      }
+    },
+    {
+      "phase": "live-verified",
+      "name": "agent-logistics",
+      "passed": true,
+      "details": {
+        "id": "1ebda191433ce9d08750dbab",
+        "session_id": "205c7bc5bee8d0d1e8be76c9",
+        "metrics": {
+          "model_calls": 2,
+          "tool_calls": 3,
+          "model_switches": 1,
+          "retained_calls": 0,
+          "cache_read_tokens": 0
+        },
+        "models": [
+          "anthropic.claude-fable-5-2",
+          "openai.gpt-6.1-sol"
+        ]
+      }
+    },
+    {
+      "phase": "live-verified",
+      "name": "agent-energy",
+      "passed": true,
+      "details": {
+        "id": "995db863773eff536a3effbc",
+        "session_id": "e639008637064b07771f544a",
+        "metrics": {
+          "model_calls": 2,
+          "tool_calls": 3,
+          "model_switches": 1,
+          "retained_calls": 0,
+          "cache_read_tokens": 0
+        },
+        "models": [
+          "anthropic.claude-fable-5-2",
+          "openai.gpt-6.2-sol"
+        ]
+      }
+    },
+    {
+      "phase": "live-verified",
+      "name": "agent-saas",
+      "passed": true,
+      "details": {
+        "id": "9b228ddb0fbdb035447342eb",
+        "session_id": "7b62a005111ac8651dfa13b0",
+        "metrics": {
+          "model_calls": 2,
+          "tool_calls": 3,
+          "model_switches": 0,
+          "retained_calls": 1,
+          "cache_read_tokens": 0
+        },
+        "models": [
+          "openai.gpt-6-astra",
+          "openai.gpt-6-astra"
+        ]
+      }
+    },
+    {
+      "phase": "live-verified",
+      "name": "agent-telecom",
+      "passed": true,
+      "details": {
+        "id": "12d774be39620a98becd7481",
+        "session_id": "e0a076f833a1bce3e41cdb55",
+        "metrics": {
+          "model_calls": 2,
+          "tool_calls": 3,
+          "model_switches": 0,
+          "retained_calls": 1,
+          "cache_read_tokens": 0
+        },
+        "models": [
+          "anthropic.claude-fable-5-2",
+          "anthropic.claude-fable-5-2"
+        ]
+      }
+    },
+    {
+      "phase": "live-verified",
+      "name": "agent-public-services",
+      "passed": true,
+      "details": {
+        "id": "28e92a19d6fd69cb3eb53ac9",
+        "session_id": "be2867a556300685f0528fd9",
+        "metrics": {
+          "model_calls": 2,
+          "tool_calls": 3,
+          "model_switches": 0,
+          "retained_calls": 1,
+          "cache_read_tokens": 0
+        },
+        "models": [
+          "openai.gpt-6.2-sol",
+          "openai.gpt-6.2-sol"
+        ]
+      }
+    },
+    {
+      "phase": "live-verified",
+      "name": "agent-education",
+      "passed": true,
+      "details": {
+        "id": "603fe7f6ee2f7986247671c2",
+        "session_id": "0068c600d94e20087c63ee23",
+        "metrics": {
+          "model_calls": 2,
+          "tool_calls": 3,
+          "model_switches": 0,
+          "retained_calls": 1,
+          "cache_read_tokens": 0
+        },
+        "models": [
+          "anthropic.claude-fable-5-2",
+          "anthropic.claude-fable-5-2"
+        ]
+      }
+    },
+    {
+      "phase": "live-verified",
+      "name": "agent-legal",
+      "passed": true,
+      "details": {
+        "id": "fdf2a9dab5ff3b2ea9a78926",
+        "session_id": "adc874ecf929eda926fd97c4",
+        "metrics": {
+          "model_calls": 2,
+          "tool_calls": 3,
+          "model_switches": 0,
+          "retained_calls": 1,
+          "cache_read_tokens": 0
+        },
+        "models": [
+          "anthropic.claude-fable-5-2",
+          "anthropic.claude-fable-5-2"
+        ]
+      }
+    },
+    {
+      "phase": "live-verified",
+      "name": "history-performance-and-review",
+      "passed": true,
+      "details": {
+        "renamed": "模块验收 · 已重命名",
+        "review": {
+          "passed": true,
+          "rubric": "回复模块测试通过",
+          "notes": "Synthetic module acceptance.",
+          "reviewer": "audit-405067d7a3",
+          "reviewed_at": 1796127327662,
+          "source": "human_review",
+          "automatically_calibrated": false
+        },
+        "pagination": true
+      }
+    },
+    {
+      "phase": "live-verified",
+      "name": "live-browser",
+      "passed": true,
+      "details": {
+        "pages": [
+          "workspace",
+          "models",
+          "agents",
+          "performance",
+          "evaluations",
+          "account"
+        ],
+        "browser_errors": [],
+        "failed_api_requests": [],
+        "mobile_overflow": false,
+        "additional_model_calls": 0
+      }
+    },
+    {
+      "phase": "live-verified",
+      "name": "account-lifecycle",
+      "passed": true,
+      "details": {
+        "password_change": true,
+        "admin_reset": true,
+        "disable_invalidates_session": true
+      }
+    },
+    {
+      "phase": "live-verified",
+      "name": "cleanup-audit-405067d7a3",
+      "passed": true,
+      "details": {
+        "username": "audit-405067d7a3",
+        "enabled": false,
+        "role": "user",
+        "updated_at": 1796127342355
+      }
+    },
+    {
+      "phase": "live-verified",
+      "name": "cleanup-audit-194cca54f1",
+      "passed": true,
+      "details": {
+        "username": "audit-194cca54f1",
+        "enabled": false,
+        "role": "user",
+        "updated_at": 1796127342447
+      }
+    },
+    {
+      "phase": "supplement",
+      "name": "memory-first",
+      "passed": true,
+      "details": {
+        "id": "656c83c84c39b0a194c259d5",
+        "status": "executed",
+        "model": "xai.grok-4.6",
+        "workflow": "general_text",
+        "text": "ACK",
+        "deltas": 1,
+        "cache": {
+          "enabled": true,
+          "supported": false,
+          "checkpoints": 0,
+          "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
+          "observed": false,
+          "read_tokens": 0,
+          "write_tokens": 0,
+          "total_input_tokens": 44,
+          "note": "命中以 Bedrock cacheReadInputTokens 为准；inputTokens 不包含缓存读写。缓存费用未知时不估算折扣。"
+        },
+        "decision_ms": 655.646,
+        "decision_calls": 2,
+        "artifact_count": 0,
+        "retry_count": 0,
+        "fallback_count": 0
+      }
+    },
+    {
+      "phase": "supplement",
+      "name": "memory-followup",
+      "passed": true,
+      "details": {
+        "id": "400fa5bedd13ece7c3a55996",
+        "status": "executed",
+        "model": "openai.gpt-5.6-sol",
+        "workflow": "general_text",
+        "text": "ORBIT-742",
+        "deltas": 1,
+        "cache": {
+          "enabled": true,
+          "supported": false,
+          "checkpoints": 0,
+          "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
+          "observed": false,
+          "read_tokens": 0,
+          "write_tokens": 0,
+          "total_input_tokens": 43,
+          "note": "命中以 Bedrock cacheReadInputTokens 为准；inputTokens 不包含缓存读写。缓存费用未知时不估算折扣。"
+        },
+        "decision_ms": 652.14,
+        "decision_calls": 2,
+        "artifact_count": 0,
+        "retry_count": 0,
+        "fallback_count": 0
+      }
+    },
+    {
+      "phase": "supplement",
+      "name": "cache-first",
+      "passed": true,
+      "details": {
+        "id": "cf200f4f600984191c93b500",
+        "status": "executed",
+        "model": "amazon.nova-micro-v1:0",
+        "workflow": "general_text",
+        "text": "ORBIT-742",
+        "deltas": 2,
+        "cache": {
+          "enabled": true,
+          "supported": true,
+          "checkpoints": 2,
+          "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
+          "minimum_tokens": 1024,
+          "ttl_seconds": 300,
+          "observed": true,
+          "read_tokens": 0,
+          "write_tokens": 2104,
+          "total_input_tokens": 2118,
+          "note": "命中以 Bedrock cacheReadInputTokens 为准；inputTokens 不包含缓存读写。缓存费用未知时不估算折扣。"
+        },
+        "decision_ms": 1380.666,
+        "decision_calls": 2,
+        "artifact_count": 0,
+        "retry_count": 0,
+        "fallback_count": 0
+      }
+    },
+    {
+      "phase": "supplement",
+      "name": "cache-followup",
+      "passed": true,
+      "details": {
+        "id": "0c1d3b3e02f0b2d886d67051",
+        "status": "executed",
+        "model": "amazon.nova-micro-v1:0",
+        "workflow": "general_text",
+        "text": "ORBIT-742",
+        "deltas": 2,
+        "cache": {
+          "enabled": true,
+          "supported": true,
+          "checkpoints": 3,
+          "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
+          "minimum_tokens": 1024,
+          "ttl_seconds": 300,
+          "observed": true,
+          "read_tokens": 2110,
+          "write_tokens": 18,
+          "total_input_tokens": 2135,
+          "note": "命中以 Bedrock cacheReadInputTokens 为准；inputTokens 不包含缓存读写。缓存费用未知时不估算折扣。"
+        },
+        "decision_ms": 1635.01,
+        "decision_calls": 2,
+        "artifact_count": 0,
+        "retry_count": 0,
+        "fallback_count": 0
+      }
+    },
+    {
+      "phase": "supplement",
+      "name": "new-session",
+      "passed": true,
+      "details": {
+        "id": "4bf6e6559330054064457f9c",
+        "status": "executed",
+        "model": "openai.gpt-5.6-sol",
+        "workflow": "general_text",
+        "text": "NEW",
+        "deltas": 1,
+        "cache": {
+          "enabled": true,
+          "supported": false,
+          "checkpoints": 0,
+          "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
+          "observed": false,
+          "read_tokens": 0,
+          "write_tokens": 0,
+          "total_input_tokens": 21,
+          "note": "命中以 Bedrock cacheReadInputTokens 为准；inputTokens 不包含缓存读写。缓存费用未知时不估算折扣。"
+        },
+        "decision_ms": 652.288,
+        "decision_calls": 2,
+        "artifact_count": 0,
+        "retry_count": 0,
+        "fallback_count": 0
+      }
+    },
+    {
+      "phase": "supplement",
+      "name": "effect-evaluation-and-review",
+      "passed": true,
+      "details": {
+        "id": "38d73929e98cdb6821c1a02a",
+        "summary": [
+          {
+            "provider": "liquid",
+            "recorded": 1,
+            "planned": 1,
+            "overall_metric_version": "end-to-end-v1",
+            "overall_pass": 1,
+            "overall_total": 1,
+            "overall_pass_rate": 1.0,
+            "overall_fail": 0,
+            "overall_pending": 0,
+            "overall_unmeasured": 0,
+            "overall_coverage": 1.0,
+            "overall_answer_pass": 1,
+            "overall_boundary_pass": 0,
+            "overall_routing_failed": 0,
+            "overall_boundary_failed": 0,
+            "capability_gaps": 0,
+            "not_recorded": 0,
+            "route_selected": 1,
+            "workflow_fit": 0,
+            "workflow_checked": 0,
+            "target_completed": 1,
+            "answer_failed": 0,
+            "output_incomplete": 0,
+            "quality_pass": 1,
+            "quality_graded": 1,
+            "quality_pass_rate": 1.0,
+            "quality_coverage": 1.0,
+            "proven_success_over_recorded": 1.0,
+            "pending": 0,
+            "review_methods": {
+              "user_review": 0,
+              "assistant_review": 0,
+              "isolated_tests": 0
+            },
+            "gaps": 0,
+            "errors": 0,
+            "budget_skipped": 0,
+            "boundary_checks": 0,
+            "boundary_pass": 0,
+            "route_p50_ms": 763.56,
+            "route_p95_ms": 763.56,
+            "target_p50_ms": 536.155,
+            "target_p95_ms": 536.155,
+            "known_reference_cost_usd": 0.0,
+            "cost_known_samples": 0,
+            "target_observations": 1,
+            "paired_quality_cases": 0,
+            "avoidable_failures_vs_tested_baselines": 0,
+            "cost_comparable_passing_pairs": 0,
+            "lower_cost_passing_alternative_cases": 0,
+            "reference_cost_above_tested_passing_alternative_usd": 0
+          }
+        ],
+        "review_saved": true
+      }
+    },
+    {
+      "phase": "supplement",
+      "name": "live-browser",
+      "passed": true,
+      "details": {
+        "pages": [
+          "workspace",
+          "models",
+          "agents",
+          "performance",
+          "evaluations",
+          "account"
+        ],
+        "browser_errors": [],
+        "failed_api_requests": [],
+        "mobile_overflow": false,
+        "additional_model_calls": 0
+      }
+    },
+    {
+      "phase": "supplement",
+      "name": "cleanup-audit-6c983e2e78",
+      "passed": true,
+      "details": {
+        "username": "audit-6c983e2e78",
+        "enabled": false,
+        "role": "user",
+        "updated_at": 1796127182669
+      }
+    },
+    {
+      "phase": "supplement",
+      "name": "cleanup-audit-84ace5c0d4",
+      "passed": true,
+      "details": {
+        "username": "audit-84ace5c0d4",
+        "enabled": false,
+        "role": "user",
+        "updated_at": 1796127182727
+      }
+    }
+  ]
+}

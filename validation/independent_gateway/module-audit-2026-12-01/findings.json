@@ -1,0 +1,280 @@
+{
+  "connection_closed": {
+    "request_id": "d873f76aae3ed88d2ccff993",
+    "phase": "preflight",
+    "events": [
+      {
+        "type": "attempt",
+        "request_id": "d873f76aae3ed88d2ccff993",
+        "sequence": 10,
+        "elapsed_ms": 1255.015,
+        "data": {
+          "number": 1,
+          "model_id": "openai.gpt-5.6-sol",
+          "model_name": "GPT-5.6 Sol",
+          "configuration_id": "755d09e02b9dbeb11440cbdb",
+          "status": "started",
+          "endpoint_attempt": 1,
+          "retry_count": 0,
+          "fallback_count": 0
+        }
+      },
+      {
+        "type": "attempt",
+        "request_id": "d873f76aae3ed88d2ccff993",
+        "sequence": 11,
+        "elapsed_ms": 1276.894,
+        "data": {
+          "number": 1,
+          "model_id": "openai.gpt-5.6-sol",
+          "model_name": "GPT-5.6 Sol",
+          "configuration_id": "755d09e02b9dbeb11440cbdb",
+          "status": "failed",
+          "endpoint_attempt": 1,
+          "retry_count": 0,
+          "fallback_count": 0,
+          "error_code": "ConnectionClosedError",
+          "aws_request_id": null,
+          "upstream_status_code": null,
+          "retry_after_ms": null,
+          "elapsed_ms": 3.745,
+          "will_retry": false,
+          "will_fallback": false,
+          "backoff_ms": 0,
+          "recovery_budget_exhausted": false,
+          "partial_output": false
+        }
+      },
+      {
+        "type": "error",
+        "request_id": "d873f76aae3ed88d2ccff993",
+        "sequence": 12,
+        "elapsed_ms": 1296.652,
+        "stage": "execution",
+        "data": {
+          "code": 503,
+          "message": "目标模型调用失败（ConnectionClosedError）：连接或传输失败，上游结果可能未知。"
+        }
+      }
+    ],
+    "resolved": false,
+    "later_fresh_same_task_succeeded": true,
+    "note": "Underlying send phase unknown; no automatic replay. Not an SSLError."
+  },
+  "decider_workflow": {
+    "request": {
+      "routing_preferences": {
+        "expected_output_tokens": 128,
+        "max_output_tokens": 4096
+      },
+      "text": "请只回复模块测试通过。"
+    },
+    "profile": {
+      "workflow": "speech",
+      "difficulty": "simple",
+      "stronger_model_benefit": "low",
+      "latency": "normal",
+      "tools": "no",
+      "structured_output": "no",
+      "languages": "zh"
+    },
+    "expected_workflow": "general_text",
+    "target_called": false
+  },
+  "audio_content": {
+    "expected": "Hello, welcome to the model gateway.",
+    "output": {
+      "text": "*DevicesJoin from number live conference - the K.CG discretionary Disclaimer and welcome to transcribe audio, please listen to me and the say on I said \"we\" you. \"What good it would be if you said?\"",
+      "complete": true,
+      "stop_reason": "stop",
+      "usage": {
+        "input_tokens": 385,
+        "output_tokens": 49
+      },
+      "artifacts": [],
+      "adapter": "voxtral_audio",
+      "media_cost_known": false,
+      "model_id": "mistral.voxtral-mini-3b-2507",
+      "invoke_id": "mistral.voxtral-mini-3b-2507",
+      "backend_total_ms": 528.164,
+      "timings": {
+        "queue_ms": 0.038,
+        "upstream_ms": 476.022
+      },
+      "source": "live",
+      "ranking_version": "1d0a074a9e3a3fba",
+      "request_fields": {},
+      "strategy": "classified",
+      "evidence_version": "bedrock-classified-v4",
+      "cost_evidence": {
+        "expected_usd": null,
+        "at_output_cap_usd": null,
+        "pricing_scope": "regional",
+        "context_tier": "standard"
+      },
+      "output_budget": null,
+      "observed_reference_cost_usd": "0.00001736",
+      "model_name": "Voxtral Mini 3B 2507",
+      "configuration_id": "fcb5f8c31de521a2102f761d",
+      "attempts": [
+        {
+          "number": 1,
+          "model_id": "mistral.voxtral-mini-3b-2507",
+          "model_name": "Voxtral Mini 3B 2507",
+          "configuration_id": "fcb5f8c31de521a2102f761d",
+          "status": "completed",
+          "endpoint_attempt": 1,
+          "retry_count": 0,
+          "fallback_count": 0,
+          "elapsed_ms": 476.172
+        }
+      ],
+      "fallback_count": 0,
+      "retry_count": 0
+    },
+    "original_file_direct_repeat": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "logprobs": null,
+          "message": {
+            "content": "Hello, welcome to the model Gateway.",
+            "refusal": null,
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1796127133,
+      "id": "chatcmpl-5c893ff9-902a-4223-95e8-eb4115c57bf7",
+      "model": "mistral.voxtral-mini-3b-2507",
+      "object": "chat.completion",
+      "service_tier": "default",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 385,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 384
+        },
+        "total_tokens": 394
+      }
+    },
+    "other_diagnostics": [
+      {
+        "model": "mistral.voxtral-mini-3b-2507",
+        "sample_rate": 16000,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": "**\" Hello! \"Welcome\" to the Model Gateway.\"**",
+                "refusal": null,
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796127128,
+          "id": "chatcmpl-9522278f-325b-4596-a360-0fe4b231c223",
+          "model": "mistral.voxtral-mini-3b-2507",
+          "object": "chat.completion",
+          "service_tier": "default",
+          "usage": {
+            "completion_tokens": 13,
+            "prompt_tokens": 385,
+            "total_tokens": 398
+          }
+        }
+      },
+      {
+        "model": "mistral.voxtral-small-24b-2507",
+        "sample_rate": 24000,
+        "result": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "logprobs": null,
+              "message": {
+                "content": "Hello. Welcome to the Model Gateway.",
+                "refusal": null,
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796127128,
+          "id": "chatcmpl-6ba521f7-5c7a-4d40-a343-92cf8274f372",
+          "model": "mistral.voxtral-small-24b-2507",
+          "object": "chat.completion",
+          "service_tier": "default",
+          "usage": {
+            "completion_tokens": 9,
+            "prompt_tokens": 385,
+            "total_tokens": 394
+          }
+        }
+      }
+    ],
+    "note": "Direct diagnostic changed output cap from 4096 to 256; 16kHz sample and 24B are other configurations. Not proof that resampling fixes the failure."
+  },
+  "restricted_liquid_abstention": {
+    "request": {
+      "catalog_version": "72c68c7564790cd4",
+      "ranking_version": "1d0a074a9e3a3fba",
+      "policy_version": "bedrock-classified-v4",
+      "provider": "liquid",
+      "mode": "live",
+      "execute_target": true,
+      "client_request_id": "4f595d11bc1c4a438f74e81b9b951ea8",
+      "session_id": "35c86388f934d1d93e006c78",
+      "session": {
+        "use_history": true,
+        "stream": true
+      },
+      "task": {
+        "routing_preferences": {
+          "expected_output_tokens": 128,
+          "max_output_tokens": 1024,
+          "allowed_models": [
+            "amazon.nova-micro-v1:0"
+          ],
+          "benchmark_release": "2025-04-02"
+        },
+        "text": "Remember the project code ORBIT-742. Reply only ACK."
+      }
+    },
+    "selection": {
+      "reason": "GPU决策模型判断当前候选证据不足或不适合此任务，未强制选模。",
+      "candidate_count": 1,
+      "selected_candidate_id": null,
+      "decision_distribution": {
+        "status": "reported",
+        "selected_probability": 0.6366353668498197,
+        "runner_up_probability": 0.36336463315018025,
+        "margin": 0.27327073369963945,
+        "candidate_count": 2,
+        "probability_sum": 1.0,
+        "probabilities": {
+          "ff3edebfe223cb3b534204fd": 0.36336463315018025
+        },
+        "top_candidates": [
+          {
+            "candidate_id": null,
+            "option": "none",
+            "probability": 0.6366353668498197
+          },
+          {
+            "candidate_id": "ff3edebfe223cb3b534204fd",
+            "option": "m000",
+            "probability": 0.36336463315018025
+          }
+        ],
+        "note": "仅表示决策模型在本次候选中的选择倾向，不是回答正确率；候选集合不同不可直接比较。"
+      }
+    },
+    "note": "Five restricted checks selected none; default memory and H2O cache passed under different configurations."
+  }
+}
