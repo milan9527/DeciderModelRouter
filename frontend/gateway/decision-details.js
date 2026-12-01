@@ -1,3 +1,26 @@
+export function noRoutePresentation(selection) {
+  if (selection?.candidate_count > 0) {
+    return {
+      title: "决策模型未选择候选",
+      code: "DECISION ABSTAINED",
+      message: `有 ${selection.candidate_count} 个符合硬约束的配置，但决策模型选择了不执行。${selection.reason || ""}`,
+    };
+  }
+  const reasons = Object.values(selection?.excluded || {});
+  const historyBlocked = reasons.includes("该适配器不支持多轮会话");
+  const counts = new Map();
+  for (const reason of reasons) counts.set(reason, (counts.get(reason) || 0) + 1);
+  const detail = [...counts].sort((a, b) => b[1] - a[1]).slice(0, 4)
+    .map(([reason, count]) => `${reason}（${count} 项）`).join("；");
+  return {
+    title: historyBlocked ? "会话历史与候选接口不兼容" : "没有符合约束的候选",
+    code: "NO ELIGIBLE MODEL",
+    message: historyBlocked
+      ? "当前带入了会话历史，但匹配的接口不支持多轮输入。可新建会话或关闭“记住上文”，再提交独立任务。"
+      : `${selection?.reason || "没有满足本次能力和硬约束的候选。"}${detail ? ` 排除原因：${detail}` : ""}`,
+  };
+}
+
 export function decisionConfidenceHTML(distribution, esc) {
   if (!distribution) return "";
   if (distribution.status !== "reported") {

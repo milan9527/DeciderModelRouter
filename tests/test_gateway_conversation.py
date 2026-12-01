@@ -1,4 +1,5 @@
 import copy
+import io
 import json
 import time
 from unittest.mock import MagicMock
@@ -58,6 +59,68 @@ def test_new_session_and_history_off_reset_context(client):
     assert len(gateway_main.app.state.bedrock.converse.call_args.kwargs["messages"]) == 1
     events(client, body(session(client)))
     assert len(gateway_main.app.state.bedrock.converse.call_args.kwargs["messages"]) == 1
+
+
+def test_embedding_summary_never_becomes_chat_history(client):
+    sid = session(client)
+    bedrock = gateway_main.app.state.bedrock
+    bedrock.invoke_model.side_effect = lambda **kwargs: {
+        "body": io.BytesIO(json.dumps({"embedding": [0.1, 0.2], "inputTextTokenCount": 8}).encode()),
+    }
+    payload = body(sid, task={
+        "text": "为退款说明生成检索向量", "output_modality": "embedding",
+        "routing_preferences": {"allowed_models": ["amazon.titan-embed-text-v2:0"]},
+    })
+    embedded = events(client, payload)
+    assert embedded[-1]["data"]["status"] == "executed"
+    assert data(embedded, "execution")["adapter"] == "embedding"
+    record = client.get("/api/gateway/history/" + embedded[0]["request_id"]).json()
+    assert record["conversation"] == []
+    # A second embedding and then a chat work in the same session with history enabled.
+    repeated = events(client, payload)
+    assert repeated[-1]["data"]["status"] == "executed"
+    followup = events(client, body(sid))
+    assert next(e["data"] for e in followup if e["type"] == "context")["history_turns"] == 0
+    assert "recent_conversation" not in json.loads(data(followup, "classification")["model_input"]["state"])
+    assert len(bedrock.converse.call_args.kwargs["messages"]) == 1
+
+
+@pytest.mark.parametrize("pointer,snapshot", [(True, True), (False, True), (False, False)])
+def test_legacy_embedding_record_is_a_context_boundary(client, pointer, snapshot):
+    sid = session(client)
+    events(client, body(sid))  # An older valid chat must not be resurrected.
+    old = events(client, body(sid))
+    history = gateway_main.app.state.history
+    key = history.run_key("tester", old[0]["request_id"])
+    item = history.records.get(key, "META")
+    item["profile"]["workflow"] = "embedding"
+    item["conversation"] = [
+        {"role": "user", "text": "生成检索向量", "attachments": []},
+        {"role": "assistant", "text": "已生成 1024 维检索向量；预览前 12 维。", "attachments": []},
+    ]
+    if not snapshot:
+        del item["conversation"]
+    history.records.put(key, "META", item)
+    if not pointer:
+        history.records.put(history.user_key("tester"), "ROUTING#" + sid, {})
+    followup = events(client, body(sid, execute_target=False))
+    context = next(e["data"] for e in followup if e["type"] == "context")
+    assert context["parent_run_id"] == item["id"]
+    assert context["history_turns"] == 0
+    assert "recent_conversation" not in json.loads(data(followup, "classification")["model_input"]["state"])
+    # Read-time compatibility does not rewrite the audit record.
+    assert history.records.get(key, "META") == item
+
+
+def test_explicit_chat_history_is_not_silently_dropped_for_embedding(client):
+    trace = events(client, body(
+        task={"text": "为退款说明生成检索向量", "output_modality": "embedding"},
+        execute_target=False, session={"use_history": False},
+        history=[{"role": "user", "text": "之前的问题"}, {"role": "assistant", "text": "之前的回答"}],
+    ))
+    assert next(e["data"] for e in trace if e["type"] == "context")["history_turns"] == 1
+    assert trace[-1]["data"]["status"] == "no_route"
+    assert "该适配器不支持多轮会话" in data(trace, "selection")["selection"]["excluded"].values()
 
 
 def test_failed_and_analysis_runs_do_not_enter_context(client):

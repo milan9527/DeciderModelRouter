@@ -12,7 +12,24 @@ from app.routing_balance import preferences
 from app.schemas import StrictModel
 
 MAX_CONTEXT_BYTES = 48_000
-SESSION_POLICY_VERSION = "gateway-session-v1"
+SESSION_POLICY_VERSION = "gateway-session-v2"
+NON_CONVERSATIONAL_WORKFLOWS = {"embedding", "rerank", "image", "video", "speech"}
+
+
+def conversational_record(item, result=None):
+    """Also reject old embedding records incorrectly labelled as Converse."""
+    workflow = (item.get("profile") or {}).get("workflow")
+    output = item.get("request", {}).get("task", {}).get("output_modality")
+    if workflow in NON_CONVERSATIONAL_WORKFLOWS or output in {"embedding", "rerank", "image", "audio", "video"}:
+        return False
+    if result is not None:
+        if any(result.get(key) is not None for key in ("dimensions", "vector_preview", "rerank_results")):
+            return False
+        if result.get("artifacts") or result.get("media_job"):
+            return False
+        if result.get("adapter") not in {None, "converse", "converse_media"}:
+            return False
+    return True
 
 
 def routing_excerpt(text, limit):
@@ -58,18 +75,20 @@ def session_messages(history, user, session_id, previous=None):
     if previous and previous.get("run_id"):
         item = history.records.get(history.run_key(user, previous["run_id"]), "META")
         if item and item["session_id"] == session_id and item["status"] == "executed" and "conversation" in item:
-            return item["conversation"], item["id"]
+            return item["conversation"] if conversational_record(item) else [], item["id"]
     rows = history.runs(user, session_id=session_id, limit=100, days=180)["items"]
     for row in rows:
         if row["mode"] != "live" or row["status"] != "executed":
             continue
         item = history.detail(user, row["id"])
+        if not conversational_record(item):
+            return [], row["id"]
         if "conversation" in item:
             return item["conversation"], row["id"]
         # Backward compatible with single-turn records written before conversation support.
         result = next((e["data"] for e in item["events"]
                        if e.get("stage") == "execution" and e.get("status") == "completed"), {})
-        if not result.get("text") or result.get("artifacts") or result.get("media_job"):
+        if not result.get("text") or not conversational_record(item, result):
             return [], row["id"]
         task = item["request"]["task"]
         return [{"role": "user", "text": task["text"], "attachments": task.get("attachments", [])},
@@ -109,7 +128,7 @@ class Conversation:
             "trimmed_turns": original - len(messages) // 2,
             "text_bytes": sum(len(m["text"].encode()) for m in self.messages),
             "limit_bytes": MAX_CONTEXT_BYTES, "max_history_turns": self.options.max_history_turns,
-            "note": "只带入完整成功的对话；按完整轮次裁剪。文本字节是保守估算，不是模型 tokenizer。",
+            "note": "只带入完整成功的对话；向量、重排及媒体生成结果不作为聊天历史。按完整轮次裁剪，文本字节是保守估算。",
         }
         self.signature = None
         self.selection = None
@@ -221,7 +240,8 @@ class Conversation:
     def save_success(self, record, result):
         if not result.get("complete"):
             return
-        conversational = result.get("adapter") in {"converse", "converse_media"}
+        conversational = (result.get("adapter") in {"converse", "converse_media"}
+                          and conversational_record(record, result))
         record["conversation"] = (
             [*self.messages, {"role": "assistant", "text": result["text"], "attachments": []}]
             if conversational and result.get("text") else []

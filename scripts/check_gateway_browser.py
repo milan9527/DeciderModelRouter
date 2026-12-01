@@ -298,7 +298,18 @@ def smoke(output):
                 page.locator("#min-success").fill("0.99")
                 page.locator("#run").click()
                 expect(page.locator("#run")).to_be_enabled(timeout=20000)
-                expect(page.locator("#run-badge")).to_have_text("无符合条件模型")
+                expect(page.locator("#run-badge")).to_have_text("未选出模型")
+                expect(page.locator("#decision")).to_contain_text("没有符合约束的候选")
+                expect(page.locator("#response")).to_contain_text("排除原因")
+                no_route_labels = page.evaluate("""async () => {
+                    const { noRoutePresentation } = await import('/gateway/decision-details.js');
+                    return [
+                        noRoutePresentation({candidate_count: 1, reason: '证据不足'}),
+                        noRoutePresentation({candidate_count: 0, excluded: {x: '该适配器不支持多轮会话'}}),
+                    ];
+                }""")
+                assert no_route_labels[0]["code"] == "DECISION ABSTAINED"
+                assert no_route_labels[1]["title"] == "会话历史与候选接口不兼容"
                 page.locator("#min-success").fill("")
                 page.locator("#task").fill("GPU_FAIL")
                 page.locator("#route-only").click()

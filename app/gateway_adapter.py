@@ -31,7 +31,10 @@ CACHE_MODELS = {
 
 
 def capabilities(row):
-    adapter = row.get("adapter") or "converse"
+    outputs = row["model"]["output_modalities"]
+    # Text embeddings use the legacy InvokeModel path and have no row adapter.
+    # Their display summary is not a conversational model response.
+    adapter = row.get("adapter") or ("embedding" if "EMBEDDING" in outputs and "TEXT" not in outputs else "converse")
     conversational = adapter in {"converse", "converse_media"} and "TEXT" in row["model"]["output_modalities"]
     return {"adapter": adapter, "multi_turn": conversational,
             "stream": conversational and row["model"].get("streaming") is True,

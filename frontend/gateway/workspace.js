@@ -1,9 +1,9 @@
 const $ = (s) => document.querySelector(s);
 import { IndustryAgents } from "./agents.js";
-import { decisionConfidenceHTML, evidencePresentationHTML, selectionAdapterHTML, pricingHTML } from "./decision-details.js";
+import { noRoutePresentation, decisionConfidenceHTML, evidencePresentationHTML, selectionAdapterHTML, pricingHTML } from "./decision-details.js";
 const $$ = (s) => [...document.querySelectorAll(s)];
 const date = (v) => new Date(v).toLocaleString("zh-CN", { hour12: false });
-const labels = { running: "处理中", executed: "已完成", selected: "已选模", no_route: "无候选", incomplete: "输出未完成", error: "失败", interrupted: "已中断", completed: "已完成" };
+const labels = { running: "处理中", executed: "已完成", selected: "已选模", no_route: "未选模", incomplete: "输出未完成", error: "失败", interrupted: "已中断", completed: "已完成" };
 
 export function mediaHTML(items = []) {
   return items.filter((a) => /^[a-f0-9]{32}$/.test(a.id) && ["image", "audio", "video"].includes(a.kind)).map((a) => {
@@ -170,6 +170,11 @@ export class Workspace {
     $("#history-detail-content").insertAdjacentHTML("beforeend",
       mediaHTML(result?.artifacts) + (record.request.task.attachments?.length ? "<h3>输入附件</h3>" + mediaHTML(record.request.task.attachments) : ""));
     const savedSelection = record.events.findLast((e) => e.stage === "selection" && e.status === "completed")?.data?.selection;
+    if (record.status === "no_route") {
+      const reason = noRoutePresentation(savedSelection);
+      $("#history-detail-content").insertAdjacentHTML("beforeend",
+        `<h3>${this.esc(reason.title)}</h3><p>${this.esc(reason.message)}</p>`);
+    }
     $("#history-detail-content").insertAdjacentHTML("beforeend",
       evidencePresentationHTML(savedSelection?.evidence_presentation, this.esc)
       + selectionAdapterHTML(savedSelection?.selection_adapter, this.esc)

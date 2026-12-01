@@ -1,4 +1,4 @@
-import { decisionConfidenceHTML, evidencePresentationHTML, selectionAdapterHTML, runtimeObservationsHTML, taskScoreSummaryHTML, pricingHTML } from "./decision-details.js";
+import { noRoutePresentation, decisionConfidenceHTML, evidencePresentationHTML, selectionAdapterHTML, runtimeObservationsHTML, taskScoreSummaryHTML, pricingHTML } from "./decision-details.js";
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 const esc = (value) =>
@@ -40,7 +40,7 @@ const statuses = {
   executed: "已完成",
   incomplete: "输出未完成",
   selected: "已选模",
-  no_route: "无符合条件模型",
+  no_route: "未选出模型",
   error: "请求失败",
   cancelled: "已停止等待",
 };
@@ -407,11 +407,13 @@ function renderDecision() {
   ];
   const s = selection?.selection,
     model = selection?.selected_model;
+  const noRoute = noRoutePresentation(s);
   $("#decision").innerHTML = `<div class="decision-content">
-    <div class="winner"><div class="winner-icon">◈</div><div><h3>${esc(model?.name || (selection ? "无符合条件的模型" : "已完成任务分类"))}</h3>
-    <code>${esc(model?.id || (selection ? "NO ELIGIBLE MODEL" : flow.model || "流程回放"))}</code>
+    <div class="winner"><div class="winner-icon">◈</div><div><h3>${esc(model?.name || (selection ? noRoute.title : "已完成任务分类"))}</h3>
+    <code>${esc(model?.id || (selection ? noRoute.code : flow.model || "流程回放"))}</code>
     <small>${esc(s?.selected_benchmark?.benchmark_configuration || "等待策略筛选")}</small></div></div>
     <div class="profile-chips">${chips.map(([k, v]) => `<span>${esc(k)} · ${esc(v)}</span>`).join("")}</div>
+    ${s && !model ? `<p class="reason">${esc(noRoute.message)}</p>` : ""}
     ${flow.profile_adjustment ? `<p class="footnote">${esc(flow.profile_adjustment)} GPU 原始类别：${esc(flow.assessed_profile?.workflow)}。</p>` : ""}
     ${s ? `<div class="reason">${esc(s.tier_reason)} ${esc(s.reason)}</div><div class="selection-meta"><span>${s.candidate_count} 个符合本轮判断的配置</span><span>${s.selection_source === "gpu_decision_model" ? `${s.evaluated_configurations || 0} 个参与 GPU 判断 · ${s.decision_calls?.length || 0} 次 GPU 请求` : `${s.frontier.length} 个非劣候选`}</span><span>${s.selection_source === "gpu_decision_model" ? `${s.decision_mode === "two_stage" ? "两阶段决策" : s.decision_mode === "joint" ? "联合决策" : "选模"}耗时 ${ms(s.decision_ms)} · 直接实测 + 外部参考` : "流程回放"}</span></div>${s.benchmark_group ? `<p class="footnote">本轮评测：${esc(s.benchmark_group.source)} ${esc(s.benchmark_group.release || "")} · ${s.benchmark_group.metrics.map(esc).join(" / ")}。</p>` : ""}` : ""}
     ${evidencePresentationHTML(s?.evidence_presentation, esc)}
@@ -610,7 +612,7 @@ function receive(event) {
     };
     if (!execution)
       $("#response").innerHTML =
-        `<p class="empty-copy">${route?.status === "no_route" ? "没有符合全部条件的模型，本次未执行。" : currentMode === "replay" ? "流程回放结束，没有调用任何模型。" : "路由已完成，本次仅分析路由。"}</p>`;
+        `<p class="empty-copy">${route?.status === "no_route" ? esc(noRoutePresentation(selection?.selection).message) : currentMode === "replay" ? "流程回放结束，没有调用任何模型。" : "路由已完成，本次仅分析路由。"}</p>`;
   } else if (event.type === "error") {
     terminalSeen = true;
     completed = { status: "error" };

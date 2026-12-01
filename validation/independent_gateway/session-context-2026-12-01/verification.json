@@ -1,0 +1,177 @@
+{
+  "date": "2026-12-01",
+  "purpose": "Embedding summaries must not contaminate session routing",
+  "software_tests": {
+    "passed": 726,
+    "failed": 0
+  },
+  "synthetic_browser": {
+    "fixture": "synthetic; not a GPU performance benchmark",
+    "processes": [
+      "independent static frontend/proxy",
+      "API with Bedrock fixture",
+      "GPU HTTP fixture"
+    ],
+    "gpu_fixture_calls": 10,
+    "real_model_calls": 0,
+    "browser_errors": [],
+    "checks": [
+      "explicit benchmark release preserved in routing",
+      "Nova benchmark sources and category scores",
+      "direct measurements, public evidence and pending-configuration filters",
+      "authentication",
+      "database persistence after reload and relogin",
+      "user history isolation and admin-only user management",
+      "session creation and rename",
+      "searchable general-purpose and multimodal task templates",
+      "persisted classifier evaluation with two synthetic calls",
+      "independent human business review",
+      "stream before inference completes",
+      "separate GPU classification and evidence-based selection calls",
+      "selection evidence",
+      "execution and timing",
+      "transient error backoff, same-endpoint recovery and separate retry/fallback counts",
+      "no route",
+      "GPU failure",
+      "partial output",
+      "replay excluded from metrics",
+      "no direct browser GPU access",
+      "export without receipts",
+      "mobile overflow"
+    ]
+  },
+  "presentation_checks": 4,
+  "live_checks": [
+    {
+      "case": "retail-existing-session",
+      "run_id": "67f27b39be497b6384e67a28",
+      "status": "selected",
+      "history_turns": 0,
+      "session_policy": "gateway-session-v2",
+      "workflow": "reasoning",
+      "candidate_count": 106,
+      "model": "openai.gpt-6.1-sol",
+      "assessment_ms": 133.808,
+      "selection_ms": 657.43,
+      "decision_ms": 791.238
+    },
+    {
+      "case": "manufacturing-existing-session",
+      "run_id": "44ed65ab7dd8d1f052a33b2a",
+      "status": "selected",
+      "history_turns": 0,
+      "session_policy": "gateway-session-v2",
+      "workflow": "reasoning",
+      "candidate_count": 106,
+      "model": "openai.gpt-6.2-sol",
+      "assessment_ms": 130.447,
+      "selection_ms": 640.865,
+      "decision_ms": 771.312
+    },
+    {
+      "case": "insurance-existing-session",
+      "run_id": "bbbfda912bc6568de9b3761f",
+      "status": "selected",
+      "history_turns": 0,
+      "session_policy": "gateway-session-v2",
+      "workflow": "reasoning",
+      "candidate_count": 106,
+      "model": "openai.gpt-6.1-sol",
+      "assessment_ms": 129.945,
+      "selection_ms": 640.285,
+      "decision_ms": 770.23
+    },
+    {
+      "case": "embedding-existing-session",
+      "run_id": "aa38ecdad60ad4e8a9005bc8",
+      "status": "selected",
+      "history_turns": 0,
+      "session_policy": "gateway-session-v2",
+      "workflow": "embedding",
+      "candidate_count": 9,
+      "model": "amazon.titan-embed-text-v2:0",
+      "assessment_ms": 109.428,
+      "selection_ms": 70.231,
+      "decision_ms": 179.659
+    },
+    {
+      "case": "fresh-embedding-1",
+      "run_id": "dbb3b84e1ea49fcb62989eef",
+      "status": "executed",
+      "history_turns": 0,
+      "session_policy": "gateway-session-v2",
+      "workflow": "embedding",
+      "candidate_count": 9,
+      "model": "amazon.titan-embed-text-v2:0",
+      "assessment_ms": 107.156,
+      "selection_ms": 70.214,
+      "decision_ms": 177.37
+    },
+    {
+      "case": "fresh-embedding-2",
+      "run_id": "9a91624d1b0533ff081bdce1",
+      "status": "executed",
+      "history_turns": 0,
+      "session_policy": "gateway-session-v2",
+      "workflow": "embedding",
+      "candidate_count": 9,
+      "model": "amazon.titan-embed-text-v2:0",
+      "assessment_ms": 107.459,
+      "selection_ms": 70.235,
+      "decision_ms": 177.694
+    },
+    {
+      "case": "text-after-fresh-embedding",
+      "run_id": "9b3b84b9d75360666d3e4b19",
+      "status": "selected",
+      "history_turns": 0,
+      "session_policy": "gateway-session-v2",
+      "workflow": "general_text",
+      "candidate_count": 106,
+      "model": "openai.gpt-5.6-sol",
+      "assessment_ms": 106.345,
+      "selection_ms": 544.286,
+      "decision_ms": 650.631
+    },
+    {
+      "case": "browser-route-only-existing-session",
+      "run_id": "8321a76343c8370ea3d52785",
+      "status": "selected",
+      "history_turns": 0,
+      "session_policy": "gateway-session-v2",
+      "workflow": "reasoning",
+      "candidate_count": 106,
+      "model": "openai.gpt-6-luna",
+      "assessment_ms": 209.884,
+      "selection_ms": 3113.084,
+      "decision_ms": 3322.968
+    }
+  ],
+  "live_browser": {
+    "browser_errors": [],
+    "badge": "已选模",
+    "session_history_enabled": true,
+    "decision_title": "GPT-6 Luna"
+  },
+  "deployment": {
+    "api_revision": 35,
+    "rollout": "COMPLETED",
+    "healthy_tasks": 1,
+    "image_digest": "sha256:54d0d4096b26a1ebafef4b5c5fc6531a540c95d25489ff18ceef647c2480328e",
+    "frontend_sha256": {
+      "gateway/gateway.js": "8e8024ba4bdf4a915d63822655751cd56428961223e4a7e902132dc13bb6d411",
+      "gateway/workspace.js": "9e3b2a3e0517010fa77ca5e99ae68fdac5c2156ec16b1056a1baa5e8caccfc35",
+      "gateway/decision-details.js": "103a09acd11dc639ee768e5ab7e6b3a8012f58a3dec9f67a362721fe14b3f43f"
+    }
+  },
+  "source_sha256": {
+    "app/gateway_adapter.py": "19841e8ad311dbaeb831a1fc09fae4530ca73489d1a7908a74ec0ecc2b56c2b0",
+    "app/gateway_conversation.py": "986ceae58971f8d809a852d664f4118ae4642718dc8d2cebe95c186137358438",
+    "frontend/gateway/decision-details.js": "103a09acd11dc639ee768e5ab7e6b3a8012f58a3dec9f67a362721fe14b3f43f",
+    "frontend/gateway/gateway.js": "8e8024ba4bdf4a915d63822655751cd56428961223e4a7e902132dc13bb6d411",
+    "frontend/gateway/workspace.js": "9e3b2a3e0517010fa77ca5e99ae68fdac5c2156ec16b1056a1baa5e8caccfc35",
+    "scripts/check_gateway_browser.py": "a093bdfb378734ab03792c42df29e8da09703f6283535ad2b4b39e07b48fae5c",
+    "tests/test_gateway_conversation.py": "649aaef7b145bc3fd45cc47dec8cb26ce882d04fffd9b3c1862637539253c04e"
+  },
+  "timing_scope": "assessment_ms + selection_ms; decision phases only, excludes target and full request"
+}
